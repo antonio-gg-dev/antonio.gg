@@ -9,10 +9,5 @@ export default {
     '@storybook/addon-vitest',
     defineStorybookVis({ visProjects: [{ snapshotRootDir: () => '__snapshots__' }] }),
   ],
-  framework: {
-    name: '@storybook/vue3-vite',
-    options: {
-      docgen: 'vue-component-meta',
-    },
-  },
+  framework: '@storybook/vue3-vite',
 } satisfies StorybookConfig
