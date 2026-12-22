@@ -36,6 +36,10 @@ export function normalizeCommand(command: string): string {
   return command.replace(/\s+/g, ' ').trim().toLowerCase()
 }
 
+export function findCommand(commands: CommandDefinition[], text: string): CommandDefinition | undefined {
+  return commands.find((definition) => normalizeCommand(definition.command) === normalizeCommand(text))
+}
+
 function decodePathname(pathname: string): string {
   try {
     return decodeURIComponent(pathname)

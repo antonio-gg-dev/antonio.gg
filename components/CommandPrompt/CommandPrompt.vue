@@ -1,29 +1,29 @@
 <template>
   <form
-    class="route-history__terminal-line"
+    class="command-prompt__line"
     @click="focus"
     @submit.prevent="submitCommand"
   >
     <span
-      class="route-history__prompt-label"
+      class="command-prompt__label"
       aria-hidden="true"
     >
-      <span class="route-history__prompt-user">guest@antonio.gg</span>:<span class="route-history__prompt-path">{{
+      <span class="command-prompt__user">guest@antonio.gg</span>:<span class="command-prompt__path">{{
         shellPath
       }}</span
       >$
     </span>
     <span
-      class="route-history__prompt-command"
+      class="command-prompt__command"
       aria-hidden="true"
     >
-      <span class="route-history__prompt-draft">{{ draft }}</span>
-      <span class="route-history__prompt-cursor"></span>
+      <span class="command-prompt__draft">{{ draft }}</span>
+      <span class="command-prompt__cursor"></span>
     </span>
     <input
       id="route-history-command"
       ref="keyboardBridge"
-      class="route-history__keyboard-bridge"
+      class="command-prompt__keyboard-bridge"
       type="text"
       :value="draft"
       aria-label="Terminal command"
@@ -41,7 +41,7 @@
 
 <script lang="ts">
 import { defineComponent, type PropType } from 'vue'
-import { formatShellPath, normalizeCommand, type CommandDefinition } from '@/components/CommandPrompt/Command'
+import { formatShellPath, normalizeCommand, type CommandDefinition } from '@/src/Terminal/Command'
 
 export default defineComponent({
   props: {
@@ -391,3 +391,70 @@ function removeLastCharacter(value: string): string {
   return Array.from(value).slice(0, -1).join('')
 }
 </script>
+
+<style lang="scss">
+@use '@/styles/mixins/crt';
+
+.command-prompt {
+  &__line {
+    @apply my-8 break-words;
+
+    @media print {
+      @apply hidden;
+    }
+  }
+
+  &__label {
+    @apply shrink-0;
+  }
+
+  &__user {
+    @apply text-success-emphasis;
+  }
+
+  &__path {
+    @apply text-primary-emphasis;
+  }
+
+  &__command {
+    @apply text-foreground;
+  }
+
+  &__draft {
+    @apply whitespace-pre-wrap;
+  }
+
+  &__cursor {
+    @include crt.shadow(theme('colors.foreground'));
+    @apply inline-block h-4 w-2.5 bg-foreground;
+    transform: translateY(0.1em);
+    animation: command-prompt-cursor-blink 1s steps(1, end) infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+
+    html[data-effect-flicker='true'] & {
+      animation:
+        command-prompt-cursor-blink 1s steps(1, end) infinite,
+        crt-shadow-glow 4s linear infinite;
+    }
+  }
+
+  &__keyboard-bridge {
+    @apply pointer-events-none fixed bottom-0 right-0 h-px w-px opacity-0;
+  }
+}
+
+@keyframes command-prompt-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+</style>

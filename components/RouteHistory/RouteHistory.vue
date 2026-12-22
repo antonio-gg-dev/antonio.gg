@@ -5,13 +5,13 @@
     @route-history-command="handleRouteHistoryCommand"
   >
     <template
-      v-for="item in timeline"
+      v-for="item in terminal.timeline"
       :key="item.key"
     >
       <RouteHistoryEntry
         v-if="item.type === 'route'"
         :entry="item.entry"
-        :current="item.entry.id === currentEntryId"
+        :current="item.entry.id === currentEntry.id"
       />
       <div
         v-else-if="item.type === 'command'"
@@ -50,7 +50,7 @@
       v-if="promptVisible"
       ref="commandPrompt"
       :commands="commands"
-      :path="currentPath"
+      :path="currentEntry.path"
       @execute="executeCommand"
       @typing="handleCommandTyping"
     />
@@ -58,31 +58,17 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, shallowReactive, shallowRef } from 'vue'
+import { defineComponent, markRaw, ref, shallowRef } from 'vue'
 import { dataSymbol, type Router, type VitePressData } from 'vitepress'
-import {
-  commandNotFoundMessage,
-  formatShellPath,
-  normalizeCommand,
-  type CommandDefinition,
-} from '@/components/CommandPrompt/Command'
+import { commandNotFoundMessage, findCommand, formatShellPath } from '@/src/Terminal/Command'
+import { archiveEntry, findAnchor, findArchivedAnchor } from '@/src/Terminal/archiveEntry'
+import { appendCommand, appendError, appendRoute, clearTerminal, createTerminal } from '@/src/Terminal/Terminal'
 import CommandPrompt from '@/components/CommandPrompt/CommandPrompt.vue'
 import { data as commands } from '@/pages/commands.data'
-import { getNavigationOrigin } from '@/components/RouteHistory/NavigationOrigin'
+import { getNavigationOrigin } from '@/src/Terminal/NavigationOrigin'
 import RouteHistoryEntry from '@/components/RouteHistory/RouteHistoryEntry.vue'
-import { routeHistoryRouterSymbol } from '@/components/RouteHistory/RouteHistoryInjection'
-import type { RouteHistoryItem } from '@/components/RouteHistory/RouteHistoryItem'
-import type { RouteHistoryTimelineItem } from '@/components/RouteHistory/RouteHistoryTimelineItem'
-
-const idReferenceAttributes = [
-  'aria-controls',
-  'aria-describedby',
-  'aria-labelledby',
-  'for',
-  'form',
-  'headers',
-  'list',
-]
+import { routeHistoryRouterSymbol } from '@/src/Terminal/RouteHistoryInjection'
+import type { RouteHistoryItem } from '@/src/Terminal/RouteHistoryItem'
 
 export default defineComponent({
   components: {
@@ -100,40 +86,24 @@ export default defineComponent({
   },
 
   data() {
-    const data = this.routeHistoryData as VitePressData<unknown>
-    const router = this.routeHistoryRouter as Router
+    const data = this.routeHistoryData as unknown as VitePressData<unknown>
+    const router = this.routeHistoryRouter as unknown as Router
     const initialEntry = createEntry(router.route.path, router.route.component, data, 0)
 
     return {
-      commands: commands as CommandDefinition[],
-      entries: shallowReactive<RouteHistoryItem[]>([initialEntry]),
-      nextEntryId: 1,
-      nextTimelineId: 1,
+      commands,
+      // The pages contain components and refs that Vue must not make reactive or unwrap.
+      terminal: markRaw(createTerminal(initialEntry)),
       promptVisible: data.frontmatter.value.route_history_prompt !== false,
       previousAfterRouteChange: undefined as Router['onAfterRouteChange'],
       documentClickListener: null as ((event: MouseEvent) => void) | null,
       routeHistoryListener: null as ((event: Event) => void) | null,
-      timeline: shallowReactive<RouteHistoryTimelineItem[]>([
-        {
-          key: `route-${initialEntry.id.toString()}`,
-          type: 'route',
-          entry: initialEntry,
-        },
-        {
-          key: 'hint-help',
-          type: 'hint',
-        },
-      ]),
     }
   },
 
   computed: {
-    currentEntryId(): number {
-      return this.entries.at(-1)?.id ?? 0
-    },
-
-    currentPath(): string {
-      return this.entries.at(-1)?.path ?? this.vitePressRouter.route.path
+    currentEntry(): RouteHistoryItem {
+      return this.terminal.entries[this.terminal.entries.length - 1]
     },
 
     vitePressData(): VitePressData {
@@ -155,7 +125,7 @@ export default defineComponent({
   },
 
   mounted() {
-    const initialEntry = this.entries[0]
+    const initialEntry = this.currentEntry
     initialEntry.path = `${window.location.pathname}${window.location.search}`
     initialEntry.hash = window.location.hash
     initialEntry.data.hash.value = window.location.hash
@@ -199,48 +169,28 @@ export default defineComponent({
 
   methods: {
     async appendCurrentRoute(to: string): Promise<void> {
-      const previousEntry = this.entries.at(-1)
+      const previousEntry = this.currentEntry
+      const previousElement = findEntryElement(this.getContainer(), previousEntry.id)
 
-      if (previousEntry !== undefined) {
-        archiveEntry(this.getContainer(), previousEntry)
+      if (previousElement !== null) {
+        archiveEntry(previousElement, previousEntry)
       }
 
-      const entry = createEntry(to, this.vitePressRouter.route.component, this.vitePressData, this.nextEntryId++)
-      this.entries.push(entry)
-      this.timeline.push({
-        key: `route-${entry.id.toString()}`,
-        type: 'route',
-        entry,
-      })
+      const entry = createEntry(to, this.vitePressRouter.route.component, this.vitePressData, previousEntry.id + 1)
+      this.terminal = markRaw(appendRoute(this.terminal, entry))
 
       await this.$nextTick()
       scrollToEntry(this.getContainer(), entry)
     },
 
     executeCommand(rawCommand: string): void {
-      const command = rawCommand.trim()
-      const definition = this.commands.find(
-        (registeredCommand) => normalizeCommand(registeredCommand.command) === normalizeCommand(command),
-      )
+      const definition = findCommand(this.commands, rawCommand)
 
-      this.timeline.push({
-        key: `terminal-${String(this.nextTimelineId++)}`,
-        type: 'command',
-        command: rawCommand,
-        shellPath: formatShellPath(this.currentPath),
-      })
+      this.terminal = markRaw(appendCommand(this.terminal, rawCommand, formatShellPath(this.currentEntry.path)))
 
       if (definition === undefined) {
-        this.timeline.push({
-          key: `terminal-${String(this.nextTimelineId++)}`,
-          type: 'error',
-          message: commandNotFoundMessage,
-        })
-
-        void this.$nextTick(() => {
-          this.focusCommandPrompt()
-          this.scrollToCommandPrompt()
-        })
+        this.terminal = markRaw(appendError(this.terminal, commandNotFoundMessage))
+        this.returnToCommandPrompt()
 
         return
       }
@@ -258,21 +208,11 @@ export default defineComponent({
     },
 
     clearHistory(preserveCurrentRoute = false): void {
-      const currentEntry = this.entries.at(-1)
+      this.terminal = markRaw(clearTerminal(this.terminal, preserveCurrentRoute))
+      this.returnToCommandPrompt()
+    },
 
-      this.timeline.splice(0)
-
-      if (preserveCurrentRoute && currentEntry !== undefined) {
-        this.entries.splice(0, this.entries.length, currentEntry)
-        this.timeline.push({
-          key: `route-${currentEntry.id.toString()}`,
-          type: 'route',
-          entry: currentEntry,
-        })
-      } else if (currentEntry !== undefined) {
-        this.entries.splice(0, this.entries.length, currentEntry)
-      }
-
+    returnToCommandPrompt(): void {
       void this.$nextTick(() => {
         this.focusCommandPrompt()
         this.scrollToCommandPrompt()
@@ -317,7 +257,7 @@ export default defineComponent({
         archivedAnchor !== ''
       ) {
         event.preventDefault()
-        scrollToArchivedAnchor(this.getContainer(), archivedEntryId, archivedAnchor)
+        scrollToArchivedAnchor(this.getContainer(), Number(archivedEntryId), archivedAnchor)
 
         return
       }
@@ -387,24 +327,15 @@ export default defineComponent({
     },
 
     updateCurrentHash(hash: string): void {
-      const currentEntry = this.entries.at(-1)
-
-      if (currentEntry !== undefined) {
-        currentEntry.hash = hash
-        currentEntry.data.hash.value = hash
-      }
+      this.currentEntry.hash = hash
+      this.currentEntry.data.hash.value = hash
     },
 
     async updateCurrentDataSnapshot(): Promise<void> {
       await this.$nextTick()
 
-      const currentEntry = this.entries.at(-1)
-
-      if (
-        currentEntry !== undefined &&
-        new URL(currentEntry.path, 'http://antonio.gg').pathname === this.vitePressRouter.route.path
-      ) {
-        updateDataSnapshot(currentEntry.data, this.vitePressData)
+      if (new URL(this.currentEntry.path, 'http://antonio.gg').pathname === this.vitePressRouter.route.path) {
+        updateDataSnapshot(this.currentEntry.data, this.vitePressData)
       }
     },
 
@@ -483,67 +414,17 @@ function updateDataSnapshot(snapshot: VitePressData<unknown>, data: VitePressDat
   snapshot.localeIndex.value = data.localeIndex.value
 }
 
-function archiveEntry(container: HTMLElement | null, entry: RouteHistoryItem): void {
-  const entryElement = findEntryElement(container, entry.id)
-
-  if (entryElement === null) {
-    return
-  }
-
-  const idPrefix = createIdPrefix(entry.id)
-  const ids = new Set(Array.from(entryElement.querySelectorAll<HTMLElement>('[id]')).map((element) => element.id))
-
-  entryElement.querySelectorAll<HTMLElement>('[id]').forEach((element) => {
-    element.id = `${idPrefix}${element.id}`
-  })
-
-  idReferenceAttributes.forEach((attribute) => {
-    entryElement.querySelectorAll<HTMLElement>(`[${attribute}]`).forEach((element) => {
-      const references = element.getAttribute(attribute)?.split(/\s+/) ?? []
-      const namespacedReferences = references.map((reference) =>
-        ids.has(reference) ? `${idPrefix}${reference}` : reference,
-      )
-
-      element.setAttribute(attribute, namespacedReferences.join(' '))
-    })
-  })
-
-  entryElement.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
-    const anchor = link.getAttribute('href')?.slice(1)
-
-    if (anchor === undefined || anchor === '') {
-      return
-    }
-
-    link.dataset.routeHistoryEntry = entry.id.toString()
-    link.dataset.routeHistoryAnchor = anchor
-    link.href = `${entry.path}#${anchor}`
-    link.target = '_self'
-  })
-}
-
 function scrollToEntry(container: HTMLElement | null, entry: RouteHistoryItem): void {
   const entryElement = findEntryElement(container, entry.id)
 
-  if (entryElement === null) {
-    return
+  if (entryElement !== null) {
+    scrollToElement(findAnchor(entryElement, entry.hash) ?? entryElement)
   }
-
-  const decodedHash = decodeHash(entry.hash)
-  const hashTarget =
-    decodedHash !== ''
-      ? Array.from(entryElement.querySelectorAll<HTMLElement>('[id]')).find((element) => element.id === decodedHash)
-      : null
-
-  scrollToElement(hashTarget ?? entryElement)
 }
 
-function scrollToArchivedAnchor(container: HTMLElement | null, entryId: string, anchor: string): void {
-  const entryElement = container?.querySelector<HTMLElement>(`[data-route-history-id="${entryId}"]`)
-  const targetId = `${createIdPrefix(Number(entryId))}${decodeHash(`#${anchor}`)}`
-  const target = Array.from(entryElement?.querySelectorAll<HTMLElement>('[id]') ?? []).find(
-    (element) => element.id === targetId,
-  )
+function scrollToArchivedAnchor(container: HTMLElement | null, entryId: number, anchor: string): void {
+  const entryElement = findEntryElement(container, entryId)
+  const target = entryElement === null ? undefined : findArchivedAnchor(entryElement, entryId, anchor)
 
   if (target !== undefined) {
     scrollToElement(target)
@@ -569,27 +450,9 @@ function scrollToElement(element: HTMLElement): void {
 function findEntryElement(container: HTMLElement | null, entryId: number): HTMLElement | null {
   return container?.querySelector<HTMLElement>(`[data-route-history-id="${entryId.toString()}"]`) ?? null
 }
-
-function createIdPrefix(entryId: number): string {
-  return `route-history-${entryId.toString()}--`
-}
-
-function decodeHash(hash: string): string {
-  if (hash === '') {
-    return ''
-  }
-
-  try {
-    return decodeURIComponent(hash.slice(1))
-  } catch {
-    return hash.slice(1)
-  }
-}
 </script>
 
 <style lang="scss">
-@use '@/styles/mixins/crt';
-
 .route-history {
   &__terminal-line {
     @apply my-8 break-words;
@@ -632,53 +495,12 @@ function decodeHash(hash: string): string {
     @apply text-primary-emphasis;
   }
 
-  &__prompt-command {
-    @apply text-foreground;
-  }
-
-  &__prompt-draft {
-    @apply whitespace-pre-wrap;
-  }
-
-  &__prompt-cursor {
-    @include crt.shadow(theme('colors.foreground'));
-    @apply inline-block h-4 w-2.5 bg-foreground;
-    transform: translateY(0.1em);
-    animation: route-history-cursor-blink 1s steps(1, end) infinite;
-
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
-    }
-
-    html[data-effect-flicker='true'] & {
-      animation:
-        route-history-cursor-blink 1s steps(1, end) infinite,
-        crt-shadow-glow 4s linear infinite;
-    }
-  }
-
-  &__keyboard-bridge {
-    @apply pointer-events-none fixed bottom-0 right-0 h-px w-px opacity-0;
-  }
-
   &__entry {
     @media print {
       &:not(&--current) {
         @apply hidden;
       }
     }
-  }
-}
-
-@keyframes route-history-cursor-blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-
-  50%,
-  100% {
-    opacity: 0;
   }
 }
 </style>

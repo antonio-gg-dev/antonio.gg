@@ -45,7 +45,7 @@ un menú principal: muestra todas las secciones disponibles y el comando necesar
 </RandomHint>
 
 <script lang="ts" setup>
-import type { CommandDefinition } from '@/components/CommandPrompt/Command'
+import type { CommandDefinition } from '@/src/Terminal/Command'
 import RandomHint from '@/components/RandomHint/RandomHint.vue'
 import { data as commands } from './commands.data'
 

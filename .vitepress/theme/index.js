@@ -2,7 +2,7 @@ import BaseLayout from '@/layouts/BaseLayout/BaseLayout.vue'
 import ClipboardCopyIcon from '@/components/Icons/ClipboardCopyIcon.vue'
 import ExternalLinkIcon from '@/components/Icons/ExternalLinkIcon.vue'
 import ScrollableContent from '@/components/Scrollbar/ScrollableContent.vue'
-import { routeHistoryRouterSymbol } from '@/components/RouteHistory/RouteHistoryInjection'
+import { routeHistoryRouterSymbol } from '@/src/Terminal/RouteHistoryInjection'
 import '@/styles/index.scss'
 
 /** @type {import('vitepress').Theme} */

@@ -21,8 +21,8 @@
 <script lang="ts">
 import { dataSymbol } from 'vitepress'
 import { defineComponent, type PropType } from 'vue'
-import { commandNotFoundMessage } from '@/components/CommandPrompt/Command'
-import type { RouteHistoryItem } from '@/components/RouteHistory/RouteHistoryItem'
+import { commandNotFoundMessage } from '@/src/Terminal/Command'
+import type { RouteHistoryItem } from '@/src/Terminal/RouteHistoryItem'
 
 export default defineComponent({
   provide() {

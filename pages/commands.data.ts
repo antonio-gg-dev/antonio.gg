@@ -1,7 +1,11 @@
 /* eslint-disable no-restricted-imports */
 
 import { createContentLoader } from 'vitepress'
-import { clearCommandDefinition, normalizeCommand, type CommandDefinition } from '../components/CommandPrompt/Command'
+import { clearCommandDefinition, normalizeCommand, type CommandDefinition } from '../src/Terminal/Command'
+
+declare const data: CommandDefinition[]
+
+export { data }
 
 export default createContentLoader<CommandDefinition[]>('./**/*.md', {
   transform(pages) {

@@ -1,4 +1,4 @@
-import type { RouteHistoryItem } from '@/components/RouteHistory/RouteHistoryItem'
+import type { RouteHistoryItem } from '@/src/Terminal/RouteHistoryItem'
 
 export type RouteHistoryTimelineItem = RouteTimelineItem | CommandTimelineItem | HintTimelineItem | ErrorTimelineItem
 
