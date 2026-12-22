@@ -22,8 +22,9 @@ To contribute to the project, follow these steps to set it up locally:
 - **Use the Recommended Node Version**: In the root directory, you'll find a `.nvmrc` file with the recommended Node
   version. Run `nvm install` and `nvm use` to set it up.
 - **Install Dependencies**: Run `npm ci` to install project dependencies.
-- **Install Git Hooks**: `npm ci` also installs the pre-commit hook and the Chromium build that the tests use. Execute
-  `npm run pre-commit:install` to install the hook again.
+- **Install Git Hooks and Chromium**: Run `npm run postinstall` to install the pre-commit hook and the Chromium build
+  that the tests use. `npm ci` does not do it, because `.npmrc` disables all install scripts for security. Run it again
+  when Playwright is updated.
 - **Development Environment**: To start the local environment, run `npm run dev`.
 
 Check the `package.json` for other interesting scripts prepared for use.

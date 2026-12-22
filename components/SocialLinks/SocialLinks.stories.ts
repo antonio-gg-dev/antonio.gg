@@ -2,6 +2,7 @@ import SocialLinks from '@/components/SocialLinks/SocialLinks.vue'
 import { roundLogo, squareLogo } from '@/components/SocialLinks/stories.fixtures'
 import LinkIcon from '@/components/Icons/LinkIcon.vue'
 import { type Meta, type StoryObj } from '@storybook/vue3-vite'
+import { markRaw } from 'vue'
 
 export default {
   component: SocialLinks,
@@ -75,7 +76,7 @@ export const OnlyCustomHuezzle: StoryObj<typeof SocialLinks> = {
 export const OnlyCustomIcon: StoryObj<typeof SocialLinks> = {
   args: {
     customLink: 'https://antonio-gg-dev.github.io/chess-board-generator/',
-    customIcon: LinkIcon,
+    customIcon: markRaw(LinkIcon),
     customLabel: 'Probar',
   },
 }
