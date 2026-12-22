@@ -25,7 +25,7 @@ route_history_prompt: false
 
 <script lang="ts" setup>
 import SnakeGame from '@/components/SnakeGame/SnakeGame.vue'
-import { useSnakeGame } from '@/components/SnakeGame/snakeGame.ts'
+import { useSnakeGame } from '@/src/SnakeGame/snakeGame.ts'
 
 const { active, exitGame, game, highScore, phase, returnToMenu, scoreFeedback, startDirection, stopDirection, togglePause } = useSnakeGame()
 </script>

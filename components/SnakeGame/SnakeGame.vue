@@ -214,7 +214,7 @@ import {
   type FoodCell,
   type FoodType,
   type ScoreFeedback,
-} from '@/components/SnakeGame/snakeGame'
+} from '@/src/SnakeGame/snakeGame'
 
 export default defineComponent({
   components: {
