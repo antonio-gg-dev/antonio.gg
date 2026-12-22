@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import MarkdownWrapper from '@/components/Markdown/MarkdownWrapper.vue'
+import { waitForHighlightedCode } from '@/components/Markdown/stories.fixtures'
+import { Viewport } from '@/config/Viewport'
 
 enum headings {
   h1 = '#',
@@ -29,6 +31,7 @@ export default {
   args: {
     tag: headings.h1,
   },
+  play: waitForHighlightedCode,
   render(args) {
     return {
       components: { MarkdownWrapper },
@@ -91,5 +94,14 @@ export const HeadingLevel6: StoryObj<args> = {
 export const HeadingWithStyles: StoryObj<args> = {
   args: {
     content: 'Heading **Bold** _italic_ `code`',
+  },
+}
+
+export const HeadingLevel1Xs: StoryObj<args> = {
+  args: {
+    content: 'Heading',
+  },
+  globals: {
+    viewport: { value: Viewport.xs.name },
   },
 }

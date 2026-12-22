@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import MarkdownWrapper from '@/components/Markdown/MarkdownWrapper.vue'
+import { waitForHighlightedCode } from '@/components/Markdown/stories.fixtures'
 
 interface args {
   content: string
@@ -12,6 +13,7 @@ export default {
       control: 'text',
     },
   },
+  play: waitForHighlightedCode,
   render(args) {
     return {
       components: { MarkdownWrapper },

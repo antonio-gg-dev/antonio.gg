@@ -1,4 +1,5 @@
 import SocialLinks from '@/components/SocialLinks/SocialLinks.vue'
+import { roundLogo, squareLogo } from '@/components/SocialLinks/stories.fixtures'
 import LinkIcon from '@/components/Icons/LinkIcon.vue'
 import { type Meta, type StoryObj } from '@storybook/vue3-vite'
 
@@ -9,7 +10,7 @@ export default {
 export const AllEnabled: StoryObj<typeof SocialLinks> = {
   args: {
     customLink: 'https://bashunit.typeddevs.com/',
-    customImage: 'https://bashunit.typeddevs.com/logo.svg',
+    customImage: squareLogo,
     customLabel: 'bashunit',
     linkedInHandle: 'agg-dev',
     xHandle: 'antonio_gg_dev',
@@ -58,7 +59,7 @@ export const OnlyPrintablesModel: StoryObj<typeof SocialLinks> = {
 export const OnlyCustomBashunit: StoryObj<typeof SocialLinks> = {
   args: {
     customLink: 'https://bashunit.typeddevs.com/',
-    customImage: 'https://bashunit.typeddevs.com/logo.svg',
+    customImage: squareLogo,
     customLabel: 'bashunit',
   },
 }
@@ -66,7 +67,7 @@ export const OnlyCustomBashunit: StoryObj<typeof SocialLinks> = {
 export const OnlyCustomHuezzle: StoryObj<typeof SocialLinks> = {
   args: {
     customLink: 'https://huezzle.antonio.gg/',
-    customImage: 'https://huezzle.antonio.gg/img/icons/favicon.svg',
+    customImage: roundLogo,
     customLabel: 'Huezzle',
   },
 }

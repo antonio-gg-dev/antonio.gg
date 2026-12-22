@@ -1,6 +1,8 @@
 import { type Meta, type StoryObj } from '@storybook/vue3-vite'
 import SnakeGame from '@/components/SnakeGame/SnakeGame.vue'
-import { Direction, FoodType, Phase } from '@/components/SnakeGame/snakeGame'
+import { Direction, FoodType, Phase } from '@/src/SnakeGame/snakeGame'
+import { ThemeId } from '@/src/Appearance/Theme'
+import { Viewport } from '@/config/Viewport'
 
 const game = {
   snake: [
@@ -23,9 +25,6 @@ const game = {
 const meta = {
   title: 'SnakeGame',
   component: SnakeGame,
-  parameters: {
-    layout: 'fullscreen',
-  },
 } satisfies Meta<typeof SnakeGame>
 
 export default meta
@@ -92,5 +91,40 @@ export const GameOverHighScore: Story = {
     ...game,
     score: 151120,
     highScore: 151120,
+  },
+}
+
+export const PlayingXs: Story = {
+  ...Playing,
+  globals: {
+    viewport: { value: Viewport.xs.name },
+  },
+}
+
+export const PlayingSm: Story = {
+  ...Playing,
+  globals: {
+    viewport: { value: Viewport.sm.name },
+  },
+}
+
+export const PlayingMd: Story = {
+  ...Playing,
+  globals: {
+    viewport: { value: Viewport.md.name },
+  },
+}
+
+export const PlayingP1Phosphor: Story = {
+  ...Playing,
+  globals: {
+    theme: ThemeId.P1Phosphor,
+  },
+}
+
+export const PlayingWithStrawberryP1Phosphor: Story = {
+  ...PlayingWithStrawberry,
+  globals: {
+    theme: ThemeId.P1Phosphor,
   },
 }

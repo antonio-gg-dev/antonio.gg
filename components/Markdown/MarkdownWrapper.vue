@@ -78,7 +78,7 @@ export default defineComponent({
 
 .markdown-wrapper {
   &__container {
-    @apply -m-4 grid min-h-screen grid-rows-2;
+    @apply grid min-h-screen grid-rows-2;
 
     @screen lg {
       @apply grid-cols-2 grid-rows-1;
