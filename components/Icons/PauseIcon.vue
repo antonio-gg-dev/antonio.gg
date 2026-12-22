@@ -1,23 +1,16 @@
 <template>
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-  >
-    <path
-      fill="currentColor"
-      d="m9,1H2v1h-1v20h1v1h7v-1h1V2h-1v-1Zm-1,2v18H3V3h5Z"
-    />
-    <path
-      fill="currentColor"
-      d="m22,2v-1h-7v1h-1v20h1v1h7v-1h1V2h-1Zm-1,1v18h-5V3h5Z"
-    />
-  </svg>
+  <PauseSvg />
 </template>
 
 <script lang="ts">
 import { defineComponent } from 'vue'
+import PauseSvg from '@hackernoon/pixel-icon-library/icons/SVG/regular/pause.svg?component'
 
-export default defineComponent({})
+export default defineComponent({
+  components: {
+    PauseSvg,
+  },
+})
 </script>
 
 <style lang="scss" scoped>

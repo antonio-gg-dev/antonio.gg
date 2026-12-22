@@ -1,36 +1,16 @@
 <template>
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-  >
-    <rect
-      fill="currentColor"
-      x="1"
-      y="11"
-      width="22"
-      height="2"
-    />
-    <rect
-      fill="currentColor"
-      x="1"
-      y="19"
-      width="22"
-      height="2"
-    />
-    <rect
-      fill="currentColor"
-      x="1"
-      y="3"
-      width="22"
-      height="2"
-    />
-  </svg>
+  <MenuSvg />
 </template>
 
 <script lang="ts">
 import { defineComponent } from 'vue'
+import MenuSvg from '@hackernoon/pixel-icon-library/icons/SVG/regular/bars.svg?component'
 
-export default defineComponent({})
+export default defineComponent({
+  components: {
+    MenuSvg,
+  },
+})
 </script>
 
 <style lang="scss" scoped>
