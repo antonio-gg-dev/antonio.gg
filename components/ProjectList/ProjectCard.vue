@@ -123,16 +123,16 @@ export default defineComponent({
   $p: &;
 
   &__card {
-    @apply -ml-2 grid items-baseline gap-x-4 gap-y-2 p-2 text-foreground no-underline;
-    grid-template-columns: 5fr 4fr 7fr;
-    grid-template-areas:
-      'file-name  file-name   file-name'
-      'author     word-count  date'
-      'cover      cover       cover'
-      'content    content     content';
+    @apply -ml-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 p-2 text-foreground no-underline;
 
     @screen md {
-      @apply -ml-4 px-4;
+      @apply -ml-4 grid px-4;
+      grid-template-columns: 5fr 4fr 7fr;
+      grid-template-areas:
+        'file-name  file-name   file-name'
+        'author     word-count  date'
+        'cover      cover       cover'
+        'content    content     content';
     }
 
     @screen lg {
@@ -152,9 +152,12 @@ export default defineComponent({
 
     &--compact {
       @apply py-0;
-      grid-template-areas:
-        'file-name  file-name   file-name'
-        'author     word-count  date';
+
+      @screen md {
+        grid-template-areas:
+          'file-name  file-name   file-name'
+          'author     word-count  date';
+      }
 
       @screen lg {
         grid-template-areas: 'author  word-count  date  file-name';
@@ -169,7 +172,7 @@ export default defineComponent({
   }
 
   &__file-name {
-    @apply text-info;
+    @apply w-full text-info;
     grid-area: file-name;
   }
 
@@ -194,7 +197,7 @@ export default defineComponent({
   }
 
   &__content {
-    @apply grid min-w-0 gap-2 self-start;
+    @apply grid w-full min-w-0 gap-2 self-start;
     grid-area: content;
   }
 

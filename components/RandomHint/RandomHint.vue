@@ -70,7 +70,7 @@ export default defineComponent({
   @apply text-info;
 
   code {
-    @apply text-foreground;
+    @apply whitespace-normal box-decoration-clone text-foreground;
   }
 }
 </style>
