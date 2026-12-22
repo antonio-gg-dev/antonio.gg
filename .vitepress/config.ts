@@ -4,6 +4,7 @@ import { defineConfig, type HeadConfig } from 'vitepress'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { createShikiTheme } from '../config/ShikiTheme'
+import { createSvgLoader } from '../config/SvgLoader'
 
 const siteUrl = 'https://antonio.gg'
 
@@ -180,6 +181,7 @@ export default defineConfig({
   // Vite
   vite: {
     publicDir: '../public',
+    plugins: [createSvgLoader()],
     css: {
       preprocessorOptions: {
         scss: {
