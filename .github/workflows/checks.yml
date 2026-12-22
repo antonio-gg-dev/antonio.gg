@@ -64,7 +64,7 @@ jobs:
       - name: Format with Prettier
         run: npm run format
 
-  stories:
+  unit-test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -79,8 +79,100 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Publish Storybook stories to Chromatic
-        run: npm run stories:publish -- --ci --project-token=${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+      - name: Run unit tests
+        run: npm run test:unit
+
+  integration-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          check-latest: true
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run integration tests
+        run: npm run test:integration
+
+  acceptance-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          check-latest: true
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Chromium system dependencies
+        timeout-minutes: 10
+        run: npx playwright install --with-deps chromium
+      - name: Run acceptance tests
+        run: npm run test:acceptance
+      - name: Upload acceptance test traces
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: acceptance-test-traces
+          path: test-results
+
+  stories-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          check-latest: true
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build stories with Storybook
+        run: npm run stories:build
+
+  stories-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          check-latest: true
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Chromium system dependencies
+        timeout-minutes: 10
+        run: npx playwright install --with-deps chromium
+      - name: Compare visual snapshots
+        run: npm run stories:test
+      - name: Upload visual snapshot results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-snapshot-results
+          path: |
+            __snapshots__/__results__
+            __snapshots__/__diffs__
 
   build:
     runs-on: ubuntu-latest
