@@ -2,7 +2,7 @@
 
 import { type Config } from 'tailwindcss'
 import plugin from 'tailwindcss/plugin'
-import { Theme, ThemeId } from './config/Theme'
+import { Theme, ThemeId } from './src/Appearance/Theme'
 import { Viewport } from './config/Viewport'
 
 export default {

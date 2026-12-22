@@ -1,4 +1,4 @@
-import { type Theme } from '@/config/Theme'
+import { type Theme } from '@/src/Appearance/Theme'
 
 export enum AppearanceEffect {
   Aberration = 'aberration',

@@ -1,6 +1,6 @@
 import { shallowRef } from 'vue'
-import { Appearance, AppearanceEffect } from '@/config/Appearance'
-import { isPresetThemeId, Theme, ThemeColor, ThemeId } from '@/config/Theme'
+import { Appearance, AppearanceEffect } from '@/src/Appearance/Appearance'
+import { isPresetThemeId, Theme, ThemeColor, ThemeId } from '@/src/Appearance/Theme'
 import { Viewport } from '@/config/Viewport'
 
 interface StoredAppearance {

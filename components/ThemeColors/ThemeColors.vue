@@ -29,8 +29,8 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue'
-import { ThemeColor, type Theme } from '@/config/Theme'
-import { appearanceService } from '@/config/AppearanceService'
+import { ThemeColor, type Theme } from '@/src/Appearance/Theme'
+import { appearanceService } from '@/src/Appearance/AppearanceService'
 
 const colorGroups: Array<{
   name: string

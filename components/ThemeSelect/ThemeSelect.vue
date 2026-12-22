@@ -18,9 +18,9 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue'
-import { type Appearance } from '@/config/Appearance'
-import { Theme, ThemeId } from '@/config/Theme'
-import { appearanceService } from '@/config/AppearanceService'
+import { type Appearance } from '@/src/Appearance/Appearance'
+import { Theme, ThemeId } from '@/src/Appearance/Theme'
+import { appearanceService } from '@/src/Appearance/AppearanceService'
 
 export default defineComponent({
   computed: {

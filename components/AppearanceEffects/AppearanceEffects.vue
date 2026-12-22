@@ -79,8 +79,8 @@
 <script lang="ts">
 import { defineComponent } from 'vue'
 import CheckBoxIcon from '@/components/Icons/CheckBoxIcon.vue'
-import { type Appearance, AppearanceEffect } from '@/config/Appearance'
-import { appearanceService } from '@/config/AppearanceService'
+import { type Appearance, AppearanceEffect } from '@/src/Appearance/Appearance'
+import { appearanceService } from '@/src/Appearance/AppearanceService'
 
 export default defineComponent({
   components: {
