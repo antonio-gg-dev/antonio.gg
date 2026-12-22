@@ -13,5 +13,8 @@ build-storybook.log
 storybook-static
 *storybook.log
 
-# Chromatic
-*chromatic.log
+# Tests
+__snapshots__/__results__/
+__snapshots__/__diffs__/
+coverage
+test-results

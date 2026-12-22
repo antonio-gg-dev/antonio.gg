@@ -1,0 +1,11 @@
+// NOTE: on the site the layout scrolls instead of the body, but stories have no layout
+body {
+  @apply overflow-visible;
+}
+
+// NOTE: captures would depend on when a smooth scroll settles, and the addon cannot disable it
+*,
+*::before,
+*::after {
+  scroll-behavior: auto !important;
+}

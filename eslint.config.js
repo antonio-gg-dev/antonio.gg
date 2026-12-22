@@ -1,4 +1,6 @@
+import { fileURLToPath, URL } from 'node:url'
 import js from '@eslint/js'
+import { includeIgnoreFile } from 'eslint/config'
 import prettierRecommended from 'eslint-plugin-prettier/recommended'
 import storybook from 'eslint-plugin-storybook'
 import vue from 'eslint-plugin-vue'
@@ -12,14 +14,7 @@ const browserGlobals = {
 }
 
 export default typescriptEslint.config(
-  {
-    ignores: [
-      '.agents/snapshots/**',
-      '.vitepress/cache/**',
-      '.vitepress/dist/**',
-      'storybook-static/**',
-    ],
-  },
+  includeIgnoreFile(fileURLToPath(new URL('.gitignore', import.meta.url))),
   js.configs.recommended,
   {
     extends: [typescriptEslint.configs.strictTypeChecked],
@@ -46,6 +41,20 @@ export default typescriptEslint.config(
     },
   },
   ...storybook.configs['flat/recommended'],
+  {
+    // ESLint cannot resolve the types that .vue files export. vue-tsc checks them instead.
+    files: [
+      '**/*.vue',
+      '**/*.stories.ts',
+    ],
+    rules: {
+      '@typescript-eslint/no-unsafe-argument': 'off',
+      '@typescript-eslint/no-unsafe-assignment': 'off',
+      '@typescript-eslint/no-unsafe-call': 'off',
+      '@typescript-eslint/no-unsafe-member-access': 'off',
+      '@typescript-eslint/no-unsafe-return': 'off',
+    },
+  },
   prettierRecommended,
   {
     rules: {
