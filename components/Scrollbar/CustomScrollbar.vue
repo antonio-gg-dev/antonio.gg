@@ -40,7 +40,16 @@
 
 <script lang="ts">
 import { defineComponent, type CSSProperties, type PropType } from 'vue'
-import { CustomScrollbarOrientation, CustomScrollbarVariant } from '@/components/Scrollbar/customScrollbar'
+
+export enum CustomScrollbarVariant {
+  Content = 'content',
+  Page = 'page',
+}
+
+export enum CustomScrollbarOrientation {
+  Horizontal = 'horizontal',
+  Vertical = 'vertical',
+}
 
 export default defineComponent({
   props: {
@@ -538,7 +547,7 @@ export default defineComponent({
       &#{$p}__scrollbar--vertical {
         @apply absolute inset-y-0 right-0 w-2;
 
-        @screen xl {
+        @screen md {
           @apply w-4;
         }
       }

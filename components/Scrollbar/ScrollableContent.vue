@@ -20,8 +20,10 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue'
-import CustomScrollbar from '@/components/Scrollbar/CustomScrollbar.vue'
-import { CustomScrollbarOrientation, CustomScrollbarVariant } from '@/components/Scrollbar/customScrollbar'
+import CustomScrollbar, {
+  CustomScrollbarOrientation,
+  CustomScrollbarVariant,
+} from '@/components/Scrollbar/CustomScrollbar.vue'
 
 export default defineComponent({
   components: {

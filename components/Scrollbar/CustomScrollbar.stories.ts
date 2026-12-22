@@ -1,7 +1,10 @@
 import { type Meta, type StoryObj } from '@storybook/vue3-vite'
 import { defineComponent, nextTick } from 'vue'
-import CustomScrollbar from '@/components/Scrollbar/CustomScrollbar.vue'
-import { CustomScrollbarOrientation, CustomScrollbarVariant } from '@/components/Scrollbar/customScrollbar'
+import CustomScrollbar, {
+  CustomScrollbarOrientation,
+  CustomScrollbarVariant,
+} from '@/components/Scrollbar/CustomScrollbar.vue'
+import { Viewport } from '@/config/Viewport'
 
 interface CustomScrollbarStoryArgs {
   contentHeight: string
@@ -16,9 +19,6 @@ interface CustomScrollbarStoryArgs {
 const meta = {
   title: 'CustomScrollbar',
   component: CustomScrollbar,
-  parameters: {
-    layout: 'fullscreen',
-  },
   render(args) {
     return defineComponent({
       components: {
@@ -134,5 +134,61 @@ export const ContentVertical: Story = {
     orientation: CustomScrollbarOrientation.Vertical,
     targetId: 'scrollbar-story-content-vertical',
     variant: CustomScrollbarVariant.Content,
+  },
+}
+
+export const PageVerticalXs: Story = {
+  ...PageVertical,
+  globals: {
+    viewport: { value: Viewport.xs.name },
+  },
+}
+
+export const PageVerticalMd: Story = {
+  ...PageVertical,
+  globals: {
+    viewport: { value: Viewport.md.name },
+  },
+}
+
+export const PageHorizontalXs: Story = {
+  ...PageHorizontal,
+  globals: {
+    viewport: { value: Viewport.xs.name },
+  },
+}
+
+export const PageHorizontalMd: Story = {
+  ...PageHorizontal,
+  globals: {
+    viewport: { value: Viewport.md.name },
+  },
+}
+
+export const ContentHorizontalXs: Story = {
+  ...ContentHorizontal,
+  globals: {
+    viewport: { value: Viewport.xs.name },
+  },
+}
+
+export const ContentHorizontalMd: Story = {
+  ...ContentHorizontal,
+  globals: {
+    viewport: { value: Viewport.md.name },
+  },
+}
+
+export const ContentVerticalXs: Story = {
+  ...ContentVertical,
+  globals: {
+    viewport: { value: Viewport.xs.name },
+  },
+}
+
+export const ContentVerticalMd: Story = {
+  ...ContentVertical,
+  globals: {
+    viewport: { value: Viewport.md.name },
   },
 }
