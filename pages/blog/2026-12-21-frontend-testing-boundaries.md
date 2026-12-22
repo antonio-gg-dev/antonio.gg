@@ -103,11 +103,12 @@ entorno que tampoco lo era.
 
 Ahora los ejecuto con [Playwright](https://playwright.dev/), que construye la aplicación y la abre en un navegador real.
 Todo el código corre en su entorno final: el router, la inyección de dependencias, los casos de uso, los repositorios,
-las páginas y los componentes. Lo único que mockeamos son las respuestas de los servicios externos, interceptadas en la
-red y sin tocar la construcción de la aplicación. Así cada test queda aislado y sus resultados son deterministas. Contra
-un entorno real, habría que preparar el estado inicial de ese entorno antes de cada uno. Cada test registra las
-peticiones que espera y falla si la aplicación hace alguna que no conoce. Además, la API de Playwright me resulta mucho
-más intuitiva para emular cómo usa una persona la aplicación que la de Vue Testing Library con Vitest.
+las páginas y los componentes. Lo único que sustituimos son los servicios externos: interceptamos las peticiones en la
+red, devolvemos respuestas preparadas y comprobamos qué se ha pedido, sin tocar la construcción de la aplicación. Así
+cada test queda aislado y sus resultados son deterministas. Contra un entorno real, habría que preparar el estado
+inicial de ese entorno antes de cada uno. Cada test registra las peticiones que espera y falla si la aplicación hace
+alguna que no conoce. Además, la API de Playwright me resulta mucho más intuitiva para emular cómo usa una persona la
+aplicación que la de Vue Testing Library con Vitest.
 
 ```ts
 test('requests the galleries filtered by status', async ({ page }) => {
