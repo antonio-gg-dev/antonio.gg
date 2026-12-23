@@ -1,7 +1,7 @@
 import ThemeColors from '@/components/ThemeColors/ThemeColors.vue'
 import { Viewport } from '@/config/Viewport'
 import { appearanceService } from '@/src/Appearance/AppearanceService'
-import { Theme } from '@/src/Appearance/Theme'
+import { Theme, ThemeId } from '@/src/Appearance/Theme'
 import { type Meta, type StoryObj } from '@storybook/vue3-vite'
 import { expect, fireEvent } from 'storybook/test'
 
@@ -34,6 +34,36 @@ export const default_xs: StoryObj<typeof ThemeColors> = {
 export const default_sm: StoryObj<typeof ThemeColors> = {
   globals: {
     viewport: { value: Viewport.sm.name },
+  },
+}
+
+export const chocula: StoryObj<typeof ThemeColors> = {
+  globals: {
+    theme: ThemeId.Chocula,
+  },
+
+  beforeEach() {
+    appearanceService.activateTheme(Theme.chocula())
+  },
+}
+
+export const p1_phosphor: StoryObj<typeof ThemeColors> = {
+  globals: {
+    theme: ThemeId.P1Phosphor,
+  },
+
+  beforeEach() {
+    appearanceService.activateTheme(Theme.p1Phosphor())
+  },
+}
+
+export const solaris: StoryObj<typeof ThemeColors> = {
+  globals: {
+    theme: ThemeId.Solaris,
+  },
+
+  beforeEach() {
+    appearanceService.activateTheme(Theme.solaris())
   },
 }
 
