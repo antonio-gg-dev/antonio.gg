@@ -128,6 +128,16 @@ test.each(pairedColorProvider())('the pairs of %s with background and neutral co
   })
 })
 
+test('Chocula has no insufficient pairs', () => {
+  const theme = Theme.chocula()
+
+  const insufficientPairs = Object.values(ThemeColor).flatMap(
+    (color) => themeColorContrast(theme, color)?.insufficientPairs ?? [],
+  )
+
+  expect(insufficientPairs).toEqual([])
+})
+
 test('background and neutral are not compared with each other', () => {
   const theme = Theme.custom(Theme.chocula(), {
     background: '#000000',

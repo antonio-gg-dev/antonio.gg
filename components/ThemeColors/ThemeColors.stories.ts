@@ -3,7 +3,7 @@ import { Viewport } from '@/config/Viewport'
 import { appearanceService } from '@/src/Appearance/AppearanceService'
 import { Theme, ThemeId } from '@/src/Appearance/Theme'
 import { type Meta, type StoryObj } from '@storybook/vue3-vite'
-import { expect, fireEvent } from 'storybook/test'
+import { expect, fireEvent, waitFor } from 'storybook/test'
 
 const withoutCapture = { snapshot: { enable: false } }
 
@@ -84,7 +84,7 @@ export const contrast_after_changing_the_theme: StoryObj<typeof ThemeColors> = {
 
     appearanceService.activateTheme(Theme.chocula())
 
-    await expect(await canvas.findByTitle('Solo texto grande Fondo: 3,02:1 Neutro: 3,35:1')).toBeVisible()
+    await waitFor(() => expect(canvas.getAllByTitle('AAA')).toHaveLength(9))
     await expect(canvas.queryByTitle('Solo texto grande Neutro: 3,80:1')).not.toBeInTheDocument()
   },
 }
