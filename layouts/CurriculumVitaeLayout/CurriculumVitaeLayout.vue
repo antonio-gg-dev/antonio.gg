@@ -1,9 +1,12 @@
 <template>
-  <div class="curriculum-vitae-layout__mobile">
+  <div
+    class="curriculum-vitae-layout__mobile"
+    :lang="lang"
+  >
     <img
       class="curriculum-vitae-layout__profile"
       src="/images/profile.jpg"
-      alt="Imagen de perfil de Antonio Gonzalez Gea"
+      :alt="profileAlt"
     />
     <div class="curriculum-vitae-layout__summary">
       <slot name="summary" />
@@ -28,12 +31,15 @@
     </div>
   </div>
 
-  <div class="curriculum-vitae-layout__desktop">
+  <div
+    class="curriculum-vitae-layout__desktop"
+    :lang="lang"
+  >
     <div class="curriculum-vitae-layout__sidebar">
       <img
         class="curriculum-vitae-layout__profile"
         src="/images/profile.jpg"
-        alt="Imagen de perfil de Antonio Gonzalez Gea"
+        :alt="profileAlt"
       />
       <div class="curriculum-vitae-layout__contact">
         <slot name="contact" />
@@ -63,9 +69,20 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue'
+import { defineComponent, type PropType } from 'vue'
 
-export default defineComponent({})
+export default defineComponent({
+  props: {
+    lang: {
+      required: true,
+      type: String as PropType<string>,
+    },
+    profileAlt: {
+      required: true,
+      type: String as PropType<string>,
+    },
+  },
+})
 </script>
 
 <style lang="scss">

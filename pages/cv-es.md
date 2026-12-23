@@ -4,7 +4,9 @@ command: ['cv --lang=es']
 command_public: false
 ---
 
-<CurriculumVitaeLayout>
+<CurriculumVitaeLayout
+  lang="es"
+  profile-alt="Imagen de perfil de Antonio Gonzalez Gea">
 <template #summary>
 
 # Antonio Gonzalez Gea
