@@ -5,9 +5,16 @@ on:
 
   workflow_dispatch:
 
+  workflow_call:
+    inputs:
+      upload-site-dist:
+        description: Upload the built site as the site-dist artifact
+        type: boolean
+        default: false
+
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: checks-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   static-analysis:
@@ -15,16 +22,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          check-latest: true
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
+      - name: Setup Node and dependencies
+        uses: ./.github/actions/setup-node
       - name: Static analysis with TypeScript
         run: npm run sa
 
@@ -33,16 +32,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          check-latest: true
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
+      - name: Setup Node and dependencies
+        uses: ./.github/actions/setup-node
       - name: Lint with ESLint
         run: npm run lint
 
@@ -51,16 +42,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          check-latest: true
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
+      - name: Setup Node and dependencies
+        uses: ./.github/actions/setup-node
       - name: Format with Prettier
         run: npm run format
 
@@ -69,16 +52,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          check-latest: true
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
+      - name: Setup Node and dependencies
+        uses: ./.github/actions/setup-node
       - name: Run unit tests
         run: npm run test:unit
 
@@ -87,16 +62,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          check-latest: true
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
+      - name: Setup Node and dependencies
+        uses: ./.github/actions/setup-node
       - name: Run integration tests
         run: npm run test:integration
 
@@ -105,16 +72,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          check-latest: true
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
+      - name: Setup Node and dependencies
+        uses: ./.github/actions/setup-node
       - name: Install Chromium system dependencies
         timeout-minutes: 10
         run: npx playwright install --with-deps chromium
@@ -132,16 +91,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          check-latest: true
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
+      - name: Setup Node and dependencies
+        uses: ./.github/actions/setup-node
       - name: Build stories with Storybook
         run: npm run stories:build
 
@@ -150,16 +101,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          check-latest: true
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
+      - name: Setup Node and dependencies
+        uses: ./.github/actions/setup-node
       - name: Install Chromium system dependencies
         timeout-minutes: 10
         run: npx playwright install --with-deps chromium
@@ -179,15 +122,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          check-latest: true
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
+      - name: Setup Node and dependencies
+        uses: ./.github/actions/setup-node
       - name: Build with VitePress
         run: npm run build
+      - name: Upload build artifact
+        if: inputs.upload-site-dist
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-dist
+          path: .vitepress/dist
+          include-hidden-files: true
+          if-no-files-found: error

@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+
   workflow_dispatch:
 
 concurrency:
@@ -11,206 +12,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  static-analysis:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          check-latest: true
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Static analysis with TypeScript
-        run: npm run sa
-
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          check-latest: true
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Lint with ESLint
-        run: npm run lint
-
-  format:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          check-latest: true
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Format with Prettier
-        run: npm run format
-
-  unit-test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          check-latest: true
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Run unit tests
-        run: npm run test:unit
-
-  integration-test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          check-latest: true
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Run integration tests
-        run: npm run test:integration
-
-  acceptance-test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          check-latest: true
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Install Chromium system dependencies
-        timeout-minutes: 10
-        run: npx playwright install --with-deps chromium
-      - name: Run acceptance tests
-        run: npm run test:acceptance
-      - name: Upload acceptance test traces
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: acceptance-test-traces
-          path: test-results
-
-  stories-build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          check-latest: true
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Build stories with Storybook
-        run: npm run stories:build
-
-  stories-test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          check-latest: true
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Install Chromium system dependencies
-        timeout-minutes: 10
-        run: npx playwright install --with-deps chromium
-      - name: Compare visual snapshots
-        run: npm run stories:test
-      - name: Upload visual snapshot results
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: visual-snapshot-results
-          path: |
-            __snapshots__/__results__
-            __snapshots__/__diffs__
-
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          check-latest: true
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Build with VitePress
-        run: npm run build
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: site-dist
-          path: .vitepress/dist
-          include-hidden-files: true
-          if-no-files-found: error
+  checks:
+    uses: ./.github/workflows/checks.yml
+    with:
+      upload-site-dist: true
 
   publish:
-    needs:
-      - static-analysis
-      - lint
-      - format
-      - unit-test
-      - integration-test
-      - acceptance-test
-      - stories-build
-      - stories-test
-      - build
+    needs: checks
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -218,8 +26,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
