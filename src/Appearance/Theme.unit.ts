@@ -59,6 +59,12 @@ test('a custom theme is dark when its background is darker than its foreground',
   expect(theme.colorScheme).toBe(ColorScheme.Dark)
 })
 
+test('a custom theme is light when its background is barely lighter than its foreground', () => {
+  const theme = Theme.custom(Theme.mambo(), { background: '#202020', foreground: '#1C1C1C' })
+
+  expect(theme.colorScheme).toBe(ColorScheme.Light)
+})
+
 test('exposes the color scheme and the colors as CSS properties', () => {
   expect(Theme.solaris().toCssProperties()).toMatchObject({
     'color-scheme': 'light',
