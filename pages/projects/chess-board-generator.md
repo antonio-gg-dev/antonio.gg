@@ -29,7 +29,7 @@ y márgenes. La mecánica es sencilla: eliges tus colores, ajustas el borde si q
   custom-link="https://antonio-gg-dev.github.io/chess-board-generator/"
   :custom-icon="LinkIcon"
   custom-label="Probar"
-  git-hub-handle="https://github.com/antonio-gg-dev/chess-board-generator"
+  git-hub-handle="antonio-gg-dev/chess-board-generator"
 />
 
 No es un proyecto gigante ni complicado, pero cumple perfectamente su función y sirve como pequeño laboratorio para
