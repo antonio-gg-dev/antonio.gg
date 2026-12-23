@@ -67,6 +67,7 @@ export default typescriptEslint.config(
         },
       ],
       'prettier/prettier': 'error',
+      'storybook/prefer-pascal-case': 'off',
     },
   },
 )

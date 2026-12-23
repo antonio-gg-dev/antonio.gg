@@ -9,13 +9,13 @@ export default meta
 
 type Story = StoryObj<typeof HashTag>
 
-export const Default: Story = {
+export const default_state: Story = {
   args: {
     tag: 'software',
   },
 }
 
-export const AllColors: Story = {
+export const all_colors: Story = {
   args: {
     tag: 'software',
   },

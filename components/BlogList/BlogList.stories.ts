@@ -18,7 +18,7 @@ export default {
   },
 } satisfies Meta<typeof BlogList>
 
-export const Default: StoryObj<typeof BlogList> = {
+export const default_state: StoryObj<typeof BlogList> = {
   args: {
     posts: [
       reAprendiendoOop,
@@ -27,8 +27,8 @@ export const Default: StoryObj<typeof BlogList> = {
   },
 }
 
-export const DefaultXs: StoryObj<typeof BlogList> = {
-  ...Default,
+export const default_xs: StoryObj<typeof BlogList> = {
+  ...default_state,
   globals: {
     viewport: { value: Viewport.xs.name },
   },

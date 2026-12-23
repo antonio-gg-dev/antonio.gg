@@ -31,7 +31,7 @@ export default meta
 
 type Story = StoryObj<typeof SnakeGame>
 
-export const Title: Story = {
+export const title: Story = {
   args: {
     direction: Direction.Right,
     phase: Phase.Title,
@@ -40,7 +40,7 @@ export const Title: Story = {
   },
 }
 
-export const Playing: Story = {
+export const playing: Story = {
   args: {
     direction: Direction.Right,
     phase: Phase.Playing,
@@ -50,7 +50,7 @@ export const Playing: Story = {
   },
 }
 
-export const PlayingWithStrawberry: Story = {
+export const playing_with_strawberry: Story = {
   args: {
     direction: Direction.Right,
     phase: Phase.Playing,
@@ -66,7 +66,7 @@ export const PlayingWithStrawberry: Story = {
   },
 }
 
-export const Paused: Story = {
+export const paused: Story = {
   args: {
     direction: Direction.Right,
     phase: Phase.Paused,
@@ -75,7 +75,7 @@ export const Paused: Story = {
   },
 }
 
-export const GameOver: Story = {
+export const game_over: Story = {
   args: {
     direction: Direction.Right,
     phase: Phase.GameOver,
@@ -84,7 +84,7 @@ export const GameOver: Story = {
   },
 }
 
-export const GameOverHighScore: Story = {
+export const game_over_high_score: Story = {
   args: {
     direction: Direction.Right,
     phase: Phase.GameOver,
@@ -94,36 +94,36 @@ export const GameOverHighScore: Story = {
   },
 }
 
-export const PlayingXs: Story = {
-  ...Playing,
+export const playing_xs: Story = {
+  ...playing,
   globals: {
     viewport: { value: Viewport.xs.name },
   },
 }
 
-export const PlayingSm: Story = {
-  ...Playing,
+export const playing_sm: Story = {
+  ...playing,
   globals: {
     viewport: { value: Viewport.sm.name },
   },
 }
 
-export const PlayingMd: Story = {
-  ...Playing,
+export const playing_md: Story = {
+  ...playing,
   globals: {
     viewport: { value: Viewport.md.name },
   },
 }
 
-export const PlayingP1Phosphor: Story = {
-  ...Playing,
+export const playing_p1_phosphor: Story = {
+  ...playing,
   globals: {
     theme: ThemeId.P1Phosphor,
   },
 }
 
-export const PlayingWithStrawberryP1Phosphor: Story = {
-  ...PlayingWithStrawberry,
+export const playing_with_strawberry_p1_phosphor: Story = {
+  ...playing_with_strawberry,
   globals: {
     theme: ThemeId.P1Phosphor,
   },

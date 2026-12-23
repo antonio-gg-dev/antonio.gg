@@ -31,7 +31,7 @@ export default {
   },
 } satisfies Meta<args>
 
-export const OneParagraph: StoryObj<args> = {
+export const one_paragraph: StoryObj<args> = {
   args: {
     content: `\
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur maximus diam quam, ac maximus neque mollis at.
@@ -41,7 +41,7 @@ Cras a blandit dui. Sed rhoncus magna arcu.`,
   },
 }
 
-export const TwoParagraphs: StoryObj<args> = {
+export const two_paragraphs: StoryObj<args> = {
   args: {
     content: `\
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas eu tellus eget orci vehicula mattis.
@@ -56,7 +56,7 @@ Curabitur sit amet rhoncus libero. Fusce at dolor consectetur, laoreet ante eu, 
   },
 }
 
-export const ParagraphWithBoldAndItalic: StoryObj<args> = {
+export const paragraph_with_bold_and_italic: StoryObj<args> = {
   args: {
     content: `\
 **Lorem ipsum** dolor sit amet, _consectetur adipiscing_ elit. Sed cursus risus id velit lacinia tempus.

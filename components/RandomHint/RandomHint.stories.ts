@@ -5,7 +5,7 @@ export default {
   component: RandomHint,
 } satisfies Meta<typeof RandomHint>
 
-export const Default: StoryObj<typeof RandomHint> = {
+export const default_state: StoryObj<typeof RandomHint> = {
   render() {
     return {
       components: { RandomHint },
@@ -19,7 +19,7 @@ export const Default: StoryObj<typeof RandomHint> = {
   },
 }
 
-export const RandomVariant: StoryObj<typeof RandomHint> = {
+export const random_variant: StoryObj<typeof RandomHint> = {
   render() {
     return {
       components: { RandomHint },
@@ -36,4 +36,4 @@ export const RandomVariant: StoryObj<typeof RandomHint> = {
   },
 }
 
-export const WithoutSelectedContent: StoryObj<typeof RandomHint> = {}
+export const without_selected_content: StoryObj<typeof RandomHint> = {}

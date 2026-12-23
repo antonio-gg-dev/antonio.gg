@@ -5,7 +5,7 @@ export default {
   component: CompactSocialLinks,
 } satisfies Meta<typeof CompactSocialLinks>
 
-export const AllEnabled: StoryObj<typeof CompactSocialLinks> = {
+export const all_enabled: StoryObj<typeof CompactSocialLinks> = {
   args: {
     linkedInHandle: 'agg-dev',
     xHandle: 'antonio_gg_dev',
@@ -14,25 +14,25 @@ export const AllEnabled: StoryObj<typeof CompactSocialLinks> = {
   },
 }
 
-export const OnlyLinkedIn: StoryObj<typeof CompactSocialLinks> = {
+export const only_linked_in: StoryObj<typeof CompactSocialLinks> = {
   args: {
     linkedInHandle: 'agg-dev',
   },
 }
 
-export const OnlyX: StoryObj<typeof CompactSocialLinks> = {
+export const only_x: StoryObj<typeof CompactSocialLinks> = {
   args: {
     xHandle: 'antonio_gg_dev',
   },
 }
 
-export const OnlyGitHub: StoryObj<typeof CompactSocialLinks> = {
+export const only_git_hub: StoryObj<typeof CompactSocialLinks> = {
   args: {
     gitHubHandle: 'antonio-gg-dev',
   },
 }
 
-export const OnlyPrintables: StoryObj<typeof CompactSocialLinks> = {
+export const only_printables: StoryObj<typeof CompactSocialLinks> = {
   args: {
     printablesHandle: 'Katarn',
   },

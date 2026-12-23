@@ -31,7 +31,7 @@ export default {
   },
 } satisfies Meta<args>
 
-export const OneBlockquote: StoryObj<args> = {
+export const one_blockquote: StoryObj<args> = {
   args: {
     content: `\
 > Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur maximus diam quam, ac maximus neque mollis at.
@@ -41,7 +41,7 @@ export const OneBlockquote: StoryObj<args> = {
   },
 }
 
-export const TwoBlockquotes: StoryObj<args> = {
+export const two_blockquotes: StoryObj<args> = {
   args: {
     content: `\
 > Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas eu tellus eget orci vehicula mattis.
@@ -56,7 +56,7 @@ export const TwoBlockquotes: StoryObj<args> = {
   },
 }
 
-export const OneBlockquoteWithTwoParagraphs: StoryObj<args> = {
+export const one_blockquote_with_two_paragraphs: StoryObj<args> = {
   args: {
     content: `\
 > Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas eu tellus eget orci vehicula mattis.
@@ -71,7 +71,7 @@ export const OneBlockquoteWithTwoParagraphs: StoryObj<args> = {
   },
 }
 
-export const BlockquoteWithBoldAndItalic: StoryObj<args> = {
+export const blockquote_with_bold_and_italic: StoryObj<args> = {
   args: {
     content: `\
 > **Lorem ipsum** dolor sit amet, _consectetur adipiscing_ elit. Sed cursus risus id velit lacinia tempus.

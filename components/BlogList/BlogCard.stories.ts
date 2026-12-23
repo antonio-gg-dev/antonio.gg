@@ -7,48 +7,48 @@ export default {
   component: BlogCard,
 } satisfies Meta<typeof BlogCard>
 
-export const ReAprendiendoOop: StoryObj<typeof BlogCard> = {
+export const re_aprendiendo_oop: StoryObj<typeof BlogCard> = {
   args: {
     post: reAprendiendoOop,
   },
 }
 
-export const PorQueUsarInlineSvgs: StoryObj<typeof BlogCard> = {
+export const por_que_usar_inline_svgs: StoryObj<typeof BlogCard> = {
   args: {
     post: porQueUsarInlineSvgs,
   },
 }
 
-export const Compact: StoryObj<typeof BlogCard> = {
+export const compact: StoryObj<typeof BlogCard> = {
   args: {
     compact: true,
     post: reAprendiendoOop,
   },
 }
 
-export const ReAprendiendoOopXs: StoryObj<typeof BlogCard> = {
-  ...ReAprendiendoOop,
+export const re_aprendiendo_oop_xs: StoryObj<typeof BlogCard> = {
+  ...re_aprendiendo_oop,
   globals: {
     viewport: { value: Viewport.xs.name },
   },
 }
 
-export const ReAprendiendoOopMd: StoryObj<typeof BlogCard> = {
-  ...ReAprendiendoOop,
+export const re_aprendiendo_oop_md: StoryObj<typeof BlogCard> = {
+  ...re_aprendiendo_oop,
   globals: {
     viewport: { value: Viewport.md.name },
   },
 }
 
-export const ReAprendiendoOopLg: StoryObj<typeof BlogCard> = {
-  ...ReAprendiendoOop,
+export const re_aprendiendo_oop_lg: StoryObj<typeof BlogCard> = {
+  ...re_aprendiendo_oop,
   globals: {
     viewport: { value: Viewport.lg.name },
   },
 }
 
-export const ReAprendiendoOopXl: StoryObj<typeof BlogCard> = {
-  ...ReAprendiendoOop,
+export const re_aprendiendo_oop_xl: StoryObj<typeof BlogCard> = {
+  ...re_aprendiendo_oop,
   globals: {
     viewport: { value: Viewport.xl.name },
   },

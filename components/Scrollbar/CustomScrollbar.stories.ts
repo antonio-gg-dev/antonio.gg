@@ -89,7 +89,7 @@ export default meta
 
 type Story = StoryObj<CustomScrollbarStoryArgs>
 
-export const PageVertical: Story = {
+export const page_vertical: Story = {
   args: {
     contentHeight: '96rem',
     contentWidth: '100%',
@@ -101,7 +101,7 @@ export const PageVertical: Story = {
   },
 }
 
-export const PageHorizontal: Story = {
+export const page_horizontal: Story = {
   args: {
     contentHeight: '100%',
     contentWidth: '200%',
@@ -113,7 +113,7 @@ export const PageHorizontal: Story = {
   },
 }
 
-export const ContentHorizontal: Story = {
+export const content_horizontal: Story = {
   args: {
     contentHeight: '100%',
     contentWidth: '200%',
@@ -125,7 +125,7 @@ export const ContentHorizontal: Story = {
   },
 }
 
-export const ContentVertical: Story = {
+export const content_vertical: Story = {
   args: {
     contentHeight: '96rem',
     contentWidth: '100%',
@@ -137,57 +137,57 @@ export const ContentVertical: Story = {
   },
 }
 
-export const PageVerticalXs: Story = {
-  ...PageVertical,
+export const page_vertical_xs: Story = {
+  ...page_vertical,
   globals: {
     viewport: { value: Viewport.xs.name },
   },
 }
 
-export const PageVerticalMd: Story = {
-  ...PageVertical,
+export const page_vertical_md: Story = {
+  ...page_vertical,
   globals: {
     viewport: { value: Viewport.md.name },
   },
 }
 
-export const PageHorizontalXs: Story = {
-  ...PageHorizontal,
+export const page_horizontal_xs: Story = {
+  ...page_horizontal,
   globals: {
     viewport: { value: Viewport.xs.name },
   },
 }
 
-export const PageHorizontalMd: Story = {
-  ...PageHorizontal,
+export const page_horizontal_md: Story = {
+  ...page_horizontal,
   globals: {
     viewport: { value: Viewport.md.name },
   },
 }
 
-export const ContentHorizontalXs: Story = {
-  ...ContentHorizontal,
+export const content_horizontal_xs: Story = {
+  ...content_horizontal,
   globals: {
     viewport: { value: Viewport.xs.name },
   },
 }
 
-export const ContentHorizontalMd: Story = {
-  ...ContentHorizontal,
+export const content_horizontal_md: Story = {
+  ...content_horizontal,
   globals: {
     viewport: { value: Viewport.md.name },
   },
 }
 
-export const ContentVerticalXs: Story = {
-  ...ContentVertical,
+export const content_vertical_xs: Story = {
+  ...content_vertical,
   globals: {
     viewport: { value: Viewport.xs.name },
   },
 }
 
-export const ContentVerticalMd: Story = {
-  ...ContentVertical,
+export const content_vertical_md: Story = {
+  ...content_vertical,
   globals: {
     viewport: { value: Viewport.md.name },
   },

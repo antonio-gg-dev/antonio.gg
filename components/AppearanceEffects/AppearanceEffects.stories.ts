@@ -7,9 +7,9 @@ export default {
   component: AppearanceEffects,
 } satisfies Meta<typeof AppearanceEffects>
 
-export const Default: StoryObj<typeof AppearanceEffects> = {}
+export const default_state: StoryObj<typeof AppearanceEffects> = {}
 
-export const DependentEffectsDisabled: StoryObj<typeof AppearanceEffects> = {
+export const dependent_effects_disabled: StoryObj<typeof AppearanceEffects> = {
   beforeEach() {
     appearanceService.activateEffect(AppearanceEffect.Scanlines, false)
     appearanceService.activateEffect(AppearanceEffect.Aberration, false)

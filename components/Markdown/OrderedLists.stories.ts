@@ -31,13 +31,13 @@ export default {
   },
 } satisfies Meta<args>
 
-export const OneItem: StoryObj<args> = {
+export const one_item: StoryObj<args> = {
   args: {
     content: `1. One item`,
   },
 }
 
-export const ManyItems: StoryObj<args> = {
+export const many_items: StoryObj<args> = {
   args: {
     content: `\
 1. First item
@@ -47,7 +47,7 @@ export const ManyItems: StoryObj<args> = {
   },
 }
 
-export const WithParagraphs: StoryObj<args> = {
+export const with_paragraphs: StoryObj<args> = {
   args: {
     content: `\
 1. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed cursus risus id velit lacinia tempus.
@@ -58,7 +58,7 @@ export const WithParagraphs: StoryObj<args> = {
   },
 }
 
-export const WithStyles: StoryObj<args> = {
+export const with_styles: StoryObj<args> = {
   args: {
     content: `\
 1. Bold **item**
@@ -67,7 +67,7 @@ export const WithStyles: StoryObj<args> = {
   },
 }
 
-export const Nested: StoryObj<args> = {
+export const nested: StoryObj<args> = {
   args: {
     content: `\
 1. First item

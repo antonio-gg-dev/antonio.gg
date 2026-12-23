@@ -18,7 +18,7 @@ export default {
   },
 } satisfies Meta<typeof ProjectList>
 
-export const Default: StoryObj<typeof ProjectList> = {
+export const default_state: StoryObj<typeof ProjectList> = {
   args: {
     projects: [
       bashunit,
@@ -27,8 +27,8 @@ export const Default: StoryObj<typeof ProjectList> = {
   },
 }
 
-export const DefaultXs: StoryObj<typeof ProjectList> = {
-  ...Default,
+export const default_xs: StoryObj<typeof ProjectList> = {
+  ...default_state,
   globals: {
     viewport: { value: Viewport.xs.name },
   },

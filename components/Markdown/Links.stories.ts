@@ -31,13 +31,13 @@ export default {
   },
 } satisfies Meta<args>
 
-export const Default: StoryObj<args> = {
+export const default_state: StoryObj<args> = {
   args: {
     content: `[Link text](/)`,
   },
 }
 
-export const WithStyles: StoryObj<args> = {
+export const with_styles: StoryObj<args> = {
   args: {
     content: `[Link **bold** _italic_ and \`code\`](/)`,
   },

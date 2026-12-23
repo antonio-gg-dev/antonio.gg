@@ -5,4 +5,4 @@ export default {
   component: ThemeSelect,
 } satisfies Meta<typeof ThemeSelect>
 
-export const Default: StoryObj<typeof ThemeSelect> = {}
+export const default_state: StoryObj<typeof ThemeSelect> = {}

@@ -31,7 +31,7 @@ export default {
   },
 } satisfies Meta<args>
 
-export const Default: StoryObj<args> = {
+export const default_state: StoryObj<args> = {
   args: {
     content: `---`,
   },

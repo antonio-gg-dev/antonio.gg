@@ -31,7 +31,7 @@ export default {
   },
 } satisfies Meta<args>
 
-export const Default: StoryObj<args> = {
+export const default_state: StoryObj<args> = {
   args: {
     content: `\
 | size | price | qty |
@@ -42,7 +42,7 @@ export const Default: StoryObj<args> = {
   },
 }
 
-export const AlignCenter: StoryObj<args> = {
+export const align_center: StoryObj<args> = {
   args: {
     content: `\
 | size | price | qty |
@@ -53,7 +53,7 @@ export const AlignCenter: StoryObj<args> = {
   },
 }
 
-export const AlignRight: StoryObj<args> = {
+export const align_right: StoryObj<args> = {
   args: {
     content: `\
 | size | price | qty |
@@ -64,7 +64,7 @@ export const AlignRight: StoryObj<args> = {
   },
 }
 
-export const AlignMixed: StoryObj<args> = {
+export const align_mixed: StoryObj<args> = {
   args: {
     content: `\
 | size | price | qty |
@@ -75,7 +75,7 @@ export const AlignMixed: StoryObj<args> = {
   },
 }
 
-export const WithStyles: StoryObj<args> = {
+export const with_styles: StoryObj<args> = {
   args: {
     content: `\
 | _size_ | **price** | \`qty\` |

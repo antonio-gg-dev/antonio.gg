@@ -32,9 +32,9 @@ export default {
   },
 } satisfies Meta<typeof CommandPrompt>
 
-export const Default: StoryObj<typeof CommandPrompt> = {}
+export const default_state: StoryObj<typeof CommandPrompt> = {}
 
-export const WithCompletedCommand: StoryObj<typeof CommandPrompt> = {
+export const with_completed_command: StoryObj<typeof CommandPrompt> = {
   async play({ canvas }) {
     await userEvent.keyboard('cl{Tab}')
 
@@ -42,7 +42,7 @@ export const WithCompletedCommand: StoryObj<typeof CommandPrompt> = {
   },
 }
 
-export const CompletesOnlyTheCommonPart: StoryObj<typeof CommandPrompt> = {
+export const completes_only_the_common_part: StoryObj<typeof CommandPrompt> = {
   parameters: withoutCapture,
   async play({ canvas }) {
     await userEvent.keyboard('pr{Tab}')
@@ -51,7 +51,7 @@ export const CompletesOnlyTheCommonPart: StoryObj<typeof CommandPrompt> = {
   },
 }
 
-export const ExecutesTheCommand: StoryObj<typeof CommandPrompt> = {
+export const executes_the_command: StoryObj<typeof CommandPrompt> = {
   parameters: withoutCapture,
   async play({ args, canvas }) {
     await userEvent.keyboard('clear{Enter}')
@@ -61,7 +61,7 @@ export const ExecutesTheCommand: StoryObj<typeof CommandPrompt> = {
   },
 }
 
-export const RecallsPreviousCommands: StoryObj<typeof CommandPrompt> = {
+export const recalls_previous_commands: StoryObj<typeof CommandPrompt> = {
   parameters: withoutCapture,
   async play({ canvas }) {
     const input = canvas.getByLabelText('Terminal command')

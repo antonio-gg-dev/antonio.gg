@@ -53,4 +53,4 @@ export default {
   component: OverviewComponent,
 } satisfies Meta<typeof OverviewComponent>
 
-export const Overview: StoryObj<typeof OverviewComponent> = {}
+export const overview: StoryObj<typeof OverviewComponent> = {}
