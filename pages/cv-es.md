@@ -145,9 +145,9 @@ Contribuyo activamente en Gacela, especialmente en el desarrollo de su módulo d
 \
 2012 - 2014 _(2 años)_
 
-### Desarrollo de Aplicaciones Multiplataforma
+### Administración de Sistemas Informáticos y Redes
 
-**Administración de Sistemas Informáticos y Redes** _- IES Las Espeñetas_
+**Ciclo Formativo de Grado Superior** _- IES Las Espeñetas_
 \
 2008 - 2010 _(2 años)_
 
