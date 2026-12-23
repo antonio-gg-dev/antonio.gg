@@ -13,12 +13,14 @@ export default {
 
 export const bashunit: StoryObj<typeof ProjectCard> = {
   args: {
+    compact: false,
     project: bashunitProject,
   },
 }
 
 export const huezzle: StoryObj<typeof ProjectCard> = {
   args: {
+    compact: false,
     project: huezzleProject,
   },
 }

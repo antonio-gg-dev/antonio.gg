@@ -68,8 +68,8 @@ export default defineComponent({
       type: Object as PropType<Post>,
     },
     compact: {
+      required: true,
       type: Boolean,
-      default: false,
     },
   },
 

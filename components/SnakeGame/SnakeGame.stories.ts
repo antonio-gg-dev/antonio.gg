@@ -5,6 +5,7 @@ import { ThemeId } from '@/src/Appearance/Theme'
 import { Viewport } from '@/config/Viewport'
 
 const game = {
+  active: true,
   snake: [
     { x: 10, y: 10 },
     { x: 9, y: 10 },

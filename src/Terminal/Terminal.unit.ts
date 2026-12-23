@@ -48,7 +48,7 @@ test('a command and its error are added in order with distinct keys', () => {
 })
 
 test('clearing hides everything but remembers the current page', () => {
-  const cleared = clearTerminal(appendRoute(terminal, help))
+  const cleared = clearTerminal(appendRoute(terminal, help), false)
 
   expect(cleared.timeline).toEqual([])
   expect(cleared.entries).toEqual([help])
@@ -62,7 +62,7 @@ test('clearing can keep the current page on screen', () => {
 })
 
 test('the keys are not reused after clearing', () => {
-  const cleared = clearTerminal(appendCommand(terminal, 'clear', '~'))
+  const cleared = clearTerminal(appendCommand(terminal, 'clear', '~'), false)
 
   expect(appendCommand(cleared, 'help', '~').timeline[0].key).toBe('terminal-2')
 })

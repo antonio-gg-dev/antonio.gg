@@ -40,7 +40,7 @@ export function appendError(terminal: Terminal, message: string): Terminal {
   return appendOutput(terminal, { key: createOutputKey(terminal), type: 'error', message })
 }
 
-export function clearTerminal(terminal: Terminal, preserveCurrentRoute = false): Terminal {
+export function clearTerminal(terminal: Terminal, preserveCurrentRoute: boolean): Terminal {
   const entries = terminal.entries.slice(-1)
 
   return {

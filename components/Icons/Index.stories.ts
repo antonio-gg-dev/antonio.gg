@@ -38,6 +38,7 @@ const OverviewComponent = defineComponent({
       >
         <component
           :is="icon.component"
+          :active="false"
           class="h-8"
         />
 

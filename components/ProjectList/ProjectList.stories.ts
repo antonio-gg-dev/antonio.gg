@@ -20,6 +20,7 @@ export default {
 
 export const default_state: StoryObj<typeof ProjectList> = {
   args: {
+    compact: false,
     projects: [
       bashunit,
       huezzle,

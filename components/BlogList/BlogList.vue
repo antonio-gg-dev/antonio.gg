@@ -44,8 +44,8 @@ export default defineComponent({
       type: Array as PropType<Post[]>,
     },
     compact: {
+      required: true,
       type: Boolean,
-      default: false,
     },
   },
 })

@@ -196,7 +196,7 @@ export default defineComponent({
       }
 
       if ('clear' === definition.type) {
-        this.clearHistory()
+        this.clearHistory(false)
 
         return
       }
@@ -207,7 +207,7 @@ export default defineComponent({
       })
     },
 
-    clearHistory(preserveCurrentRoute = false): void {
+    clearHistory(preserveCurrentRoute: boolean): void {
       this.terminal = markRaw(clearTerminal(this.terminal, preserveCurrentRoute))
       this.returnToCommandPrompt()
     },

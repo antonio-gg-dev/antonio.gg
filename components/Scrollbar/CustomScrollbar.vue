@@ -62,12 +62,15 @@ export default defineComponent({
       type: String as PropType<CustomScrollbarOrientation>,
     },
     targetId: {
-      default: '',
+      required: true,
       type: String as PropType<string>,
     },
     targetElement: {
-      default: null,
-      type: Object as PropType<HTMLElement | null>,
+      required: true,
+      type: [
+        Object,
+        null,
+      ] as PropType<HTMLElement | null>,
     },
   },
 

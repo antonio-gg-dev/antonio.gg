@@ -20,6 +20,7 @@ export default {
 
 export const default_state: StoryObj<typeof BlogList> = {
   args: {
+    compact: false,
     posts: [
       reAprendiendoOop,
       porQueUsarInlineSvgs,

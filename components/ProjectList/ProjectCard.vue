@@ -68,8 +68,8 @@ export default defineComponent({
       type: Object as PropType<Project>,
     },
     compact: {
+      required: true,
       type: Boolean,
-      default: false,
     },
   },
 

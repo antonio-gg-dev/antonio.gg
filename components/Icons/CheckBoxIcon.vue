@@ -17,8 +17,8 @@ export default defineComponent({
   },
   props: {
     active: {
+      required: true,
       type: Boolean,
-      default: false,
     },
   },
 })

@@ -9,12 +9,14 @@ export default {
 
 export const re_aprendiendo_oop: StoryObj<typeof BlogCard> = {
   args: {
+    compact: false,
     post: reAprendiendoOop,
   },
 }
 
 export const por_que_usar_inline_svgs: StoryObj<typeof BlogCard> = {
   args: {
+    compact: false,
     post: porQueUsarInlineSvgs,
   },
 }

@@ -76,6 +76,7 @@ const meta = {
 
           <CustomScrollbar
             :orientation="orientation"
+            :target-element="null"
             :target-id="targetId"
             :variant="variant"
           />

@@ -11,7 +11,7 @@ export const default_state: StoryObj<typeof RandomHint> = {
       components: { RandomHint },
 
       template: `
-        <RandomHint>
+        <RandomHint :hints="{}">
           Este es el hint por defecto.
         </RandomHint>
       `,
@@ -36,4 +36,8 @@ export const random_variant: StoryObj<typeof RandomHint> = {
   },
 }
 
-export const without_selected_content: StoryObj<typeof RandomHint> = {}
+export const without_selected_content: StoryObj<typeof RandomHint> = {
+  args: {
+    hints: {},
+  },
+}

@@ -131,7 +131,7 @@ class AppearanceService {
       return fallback
     }
 
-    const legacyTheme = this.createTheme(value)
+    const legacyTheme = this.createTheme(value, null)
 
     if (null !== legacyTheme) {
       return new Appearance(
@@ -189,7 +189,7 @@ class AppearanceService {
     return new Appearance(Theme.mambo(), null, true, animationsActive, curvatureActive, true, animationsActive)
   }
 
-  private createTheme(id: string, customTheme: Theme | null = null): Theme | null {
+  private createTheme(id: string, customTheme: Theme | null): Theme | null {
     if (id === ThemeId.Custom.toString()) {
       return customTheme
     }

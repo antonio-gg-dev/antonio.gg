@@ -16,8 +16,8 @@ type HintFrequencies = Record<string, number>
 export default defineComponent({
   props: {
     hints: {
+      required: true,
       type: Object as PropType<HintFrequencies>,
-      default: () => ({}),
       validator(hints: HintFrequencies): boolean {
         let totalFrequency = 0
 

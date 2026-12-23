@@ -9,6 +9,7 @@
     <CustomScrollbar
       :variant="pageVariant"
       :orientation="pageOrientation"
+      :target-element="null"
       target-id="layout-surface"
     />
     <ScrollToBottomButton target-id="layout-surface" />

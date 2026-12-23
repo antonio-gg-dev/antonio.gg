@@ -12,6 +12,7 @@
         v-if="null !== targetElement"
         :variant="contentVariant"
         :orientation="contentOrientation"
+        target-id=""
         :target-element="targetElement"
       />
     </div>

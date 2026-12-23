@@ -230,7 +230,7 @@ export default defineComponent({
 
   props: {
     active: {
-      default: true,
+      required: true,
       type: Boolean,
     },
     phase: {
