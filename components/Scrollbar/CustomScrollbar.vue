@@ -9,7 +9,7 @@
     }"
     :role="interactive ? 'scrollbar' : undefined"
     :tabindex="interactive && scrollable ? 0 : -1"
-    :aria-controls="interactive && targetId !== '' ? targetId : undefined"
+    :aria-controls="interactive && '' !== targetId ? targetId : undefined"
     :aria-disabled="interactive ? !scrollable : undefined"
     :aria-hidden="interactive ? undefined : true"
     :aria-label="interactive ? (isPageVariant ? 'Page scroll' : 'Horizontal content scroll') : undefined"
@@ -119,7 +119,7 @@ export default defineComponent({
       if (this.orientation === CustomScrollbarOrientation.Horizontal) {
         return {
           minWidth:
-            this.minimumThumbWidth === null
+            null === this.minimumThumbWidth
               ? undefined
               : `${Math.min(this.minimumThumbWidth, this.trackWidth).toString()}px`,
           transform: `translateX(${this.thumbOffset.toString()}px)`,
@@ -129,7 +129,7 @@ export default defineComponent({
 
       return {
         height: `${this.thumbHeight.toString()}px`,
-        ...(this.minimumThumbHeight === null
+        ...(null === this.minimumThumbHeight
           ? {}
           : {
               minHeight: `${Math.min(this.minimumThumbHeight, this.trackHeight).toString()}px`,
@@ -142,7 +142,7 @@ export default defineComponent({
   mounted() {
     this.target = this.targetElement ?? document.getElementById(this.targetId)
 
-    if (this.target === null) {
+    if (null === this.target) {
       return
     }
 
@@ -192,13 +192,13 @@ export default defineComponent({
   },
 
   beforeUnmount() {
-    if (this.target !== null && this.scrollListener !== null) {
+    if (null !== this.target && null !== this.scrollListener) {
       this.target.removeEventListener('scroll', this.scrollListener)
     }
 
     this.resizeObserver?.disconnect()
 
-    if (this.pointerMediaQuery !== null && this.mediaQueryListener !== null) {
+    if (null !== this.pointerMediaQuery && null !== this.mediaQueryListener) {
       this.pointerMediaQuery.removeEventListener('change', this.mediaQueryListener)
     }
   },
@@ -222,7 +222,7 @@ export default defineComponent({
     },
 
     handleKeydown(event: KeyboardEvent): void {
-      if (!this.interactive || !this.scrollable || this.target === null) {
+      if (!this.interactive || !this.scrollable || null === this.target) {
         return
       }
 
@@ -292,8 +292,8 @@ export default defineComponent({
       if (
         !this.dragging ||
         this.pointerId !== event.pointerId ||
-        this.target === null ||
-        (this.orientation === CustomScrollbarOrientation.Horizontal ? this.maximumScroll : this.maximumScrollTop) === 0
+        null === this.target ||
+        0 === (this.orientation === CustomScrollbarOrientation.Horizontal ? this.maximumScroll : this.maximumScrollTop)
       ) {
         return
       }
@@ -301,7 +301,7 @@ export default defineComponent({
       if (this.orientation === CustomScrollbarOrientation.Horizontal) {
         const availableTrack = this.trackWidth - this.thumbWidth
 
-        if (availableTrack === 0) {
+        if (0 === availableTrack) {
           return
         }
 
@@ -312,7 +312,7 @@ export default defineComponent({
 
       const availableTrack = this.trackHeight - this.thumbHeight
 
-      if (availableTrack === 0) {
+      if (0 === availableTrack) {
         return
       }
 
@@ -321,7 +321,7 @@ export default defineComponent({
     },
 
     handleTrackPointerDown(event: PointerEvent): void {
-      if (!this.interactive || !this.scrollable || event.button !== 0 || this.target === null) {
+      if (!this.interactive || !this.scrollable || 0 !== event.button || null === this.target) {
         return
       }
 
@@ -338,7 +338,7 @@ export default defineComponent({
         const pointerPosition = event.clientX - track.getBoundingClientRect().left
         const availableTrack = this.trackWidth - this.thumbWidth
 
-        if (availableTrack === 0) {
+        if (0 === availableTrack) {
           return
         }
 
@@ -351,7 +351,7 @@ export default defineComponent({
       const desiredThumbOffset = event.clientY - track.getBoundingClientRect().top - this.thumbHeight / 2
       const availableTrack = this.trackHeight - this.thumbHeight
 
-      if (availableTrack === 0) {
+      if (0 === availableTrack) {
         return
       }
 
@@ -362,7 +362,7 @@ export default defineComponent({
     },
 
     startDragging(event: PointerEvent): void {
-      if (!this.interactive || !this.scrollable || event.button !== 0 || this.target === null) {
+      if (!this.interactive || !this.scrollable || 0 !== event.button || null === this.target) {
         return
       }
 
@@ -387,7 +387,7 @@ export default defineComponent({
     },
 
     updateScrollbar(): void {
-      if (this.target === null) {
+      if (null === this.target) {
         return
       }
 

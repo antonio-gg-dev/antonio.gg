@@ -187,14 +187,14 @@ export function useSnakeGame(): SnakeGameController {
     let storedHighScore: unknown
 
     try {
-      const stored: unknown = storedValue === null ? undefined : JSON.parse(storedValue)
+      const stored: unknown = null === storedValue ? undefined : JSON.parse(storedValue)
 
       storedHighScore = isRecord(stored) ? stored.highScore : undefined
     } catch {
       storedHighScore = undefined
     }
 
-    if (typeof storedHighScore === 'number' && Number.isFinite(storedHighScore) && storedHighScore >= 0) {
+    if ('number' === typeof storedHighScore && Number.isFinite(storedHighScore) && storedHighScore >= 0) {
       highScore.value = storedHighScore
     } else {
       window.localStorage.setItem(highScoreKey, JSON.stringify({ highScore: highScore.value }))
@@ -445,7 +445,7 @@ export function useSnakeGame(): SnakeGameController {
     }
 
     if (phase.value === Phase.Title) {
-      if (event.key === 'Escape') {
+      if ('Escape' === event.key) {
         exitGame()
       } else {
         startGame()
@@ -463,7 +463,7 @@ export function useSnakeGame(): SnakeGameController {
       return
     }
 
-    if (event.key === 'Escape' || event.key === ' ' || event.key.toLowerCase() === 'p') {
+    if ('Escape' === event.key || ' ' === event.key || 'p' === event.key.toLowerCase()) {
       event.preventDefault()
       togglePause()
       return
@@ -527,7 +527,7 @@ export function useSnakeGame(): SnakeGameController {
   })
 
   function isRecord(value: unknown): value is Record<string, unknown> {
-    return typeof value === 'object' && value !== null && !Array.isArray(value)
+    return 'object' === typeof value && null !== value && !Array.isArray(value)
   }
 
   function deactivate(): void {
@@ -580,7 +580,7 @@ function dispatchRouteHistoryEvent(detail: {
 }
 
 function isInternalReferrer(): boolean {
-  if (document.referrer === '') {
+  if ('' === document.referrer) {
     return false
   }
 

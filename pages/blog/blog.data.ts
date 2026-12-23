@@ -29,7 +29,7 @@ export default createContentLoader<Post[]>('./blog/*.md', {
 
   transform(posts) {
     return posts
-      .filter((post) => post.url !== '/blog/')
+      .filter((post) => '/blog/' !== post.url)
       .map((post): Post => {
         const frontmatter = post.frontmatter as PostFrontmatter
 

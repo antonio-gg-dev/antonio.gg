@@ -57,7 +57,7 @@ export default defineComponent({
 
   emits: {
     execute(command: string): boolean {
-      return command.trim() !== ''
+      return '' !== command.trim()
     },
     typing(): boolean {
       return true
@@ -90,7 +90,7 @@ export default defineComponent({
   },
 
   beforeUnmount() {
-    if (this.windowKeydownListener !== null) {
+    if (null !== this.windowKeydownListener) {
       window.removeEventListener('keydown', this.windowKeydownListener)
     }
   },
@@ -111,7 +111,7 @@ export default defineComponent({
     completeCommand(): void {
       const normalizedDraft = normalizeCommand(this.draft)
 
-      if (normalizedDraft === '') {
+      if ('' === normalizedDraft) {
         return
       }
 
@@ -119,7 +119,7 @@ export default defineComponent({
         normalizeCommand(definition.command).startsWith(normalizedDraft),
       )
 
-      if (matchingCommands.length === 1) {
+      if (1 === matchingCommands.length) {
         this.resetHistoryNavigation()
         this.setDraft(matchingCommands[0].command)
         this.requestScroll()
@@ -145,7 +145,7 @@ export default defineComponent({
     focusKeyboardBridge(): void {
       const keyboardBridge = this.getKeyboardBridge()
 
-      if (keyboardBridge === null) {
+      if (null === keyboardBridge) {
         return
       }
 
@@ -183,21 +183,21 @@ export default defineComponent({
         return
       }
 
-      if (event.key === 'Enter' && this.active) {
+      if ('Enter' === event.key && this.active) {
         event.preventDefault()
         this.submitCommand()
 
         return
       }
 
-      if (event.key === 'Tab' && this.active) {
+      if ('Tab' === event.key && this.active) {
         event.preventDefault()
         this.completeCommand()
 
         return
       }
 
-      if (event.key === 'Escape' && this.active) {
+      if ('Escape' === event.key && this.active) {
         event.preventDefault()
         this.cancelCommand()
       }
@@ -220,14 +220,14 @@ export default defineComponent({
         return
       }
 
-      if (event.key === 'Enter' && this.active) {
+      if ('Enter' === event.key && this.active) {
         event.preventDefault()
         this.submitCommand()
 
         return
       }
 
-      if (event.key === 'Backspace' && this.active) {
+      if ('Backspace' === event.key && this.active) {
         event.preventDefault()
         this.resetHistoryNavigation()
         this.setDraft(removeLastCharacter(this.draft))
@@ -236,27 +236,27 @@ export default defineComponent({
         return
       }
 
-      if (event.key === 'Tab' && this.active) {
+      if ('Tab' === event.key && this.active) {
         event.preventDefault()
         this.completeCommand()
 
         return
       }
 
-      if (event.key === 'Escape' && this.active) {
+      if ('Escape' === event.key && this.active) {
         event.preventDefault()
         this.cancelCommand()
 
         return
       }
 
-      if (event.key === 'Dead') {
+      if ('Dead' === event.key) {
         this.focusKeyboardBridge()
 
         return
       }
 
-      if (!isPrintableKey(event) || (!this.active && event.key === ' ' && isInteractiveTarget(event.target))) {
+      if (!isPrintableKey(event) || (!this.active && ' ' === event.key && isInteractiveTarget(event.target))) {
         return
       }
 
@@ -268,20 +268,20 @@ export default defineComponent({
     },
 
     navigateHistory(key: HistoryKey): void {
-      if (this.commandHistory.length === 0) {
+      if (0 === this.commandHistory.length) {
         return
       }
 
       const previousDraft = this.draft
 
-      if (key === 'ArrowUp') {
-        if (this.historyIndex === null) {
+      if ('ArrowUp' === key) {
+        if (null === this.historyIndex) {
           this.historyDraft = this.draft
           this.historyIndex = this.commandHistory.length - 1
         } else if (this.historyIndex > 0) {
           this.historyIndex -= 1
         }
-      } else if (this.historyIndex === null) {
+      } else if (null === this.historyIndex) {
         return
       } else if (this.historyIndex < this.commandHistory.length - 1) {
         this.historyIndex += 1
@@ -321,14 +321,14 @@ export default defineComponent({
 
       const keyboardBridge = this.getKeyboardBridge()
 
-      if (keyboardBridge !== null) {
+      if (null !== keyboardBridge) {
         keyboardBridge.value = draft
         keyboardBridge.setSelectionRange(draft.length, draft.length)
       }
     },
 
     submitCommand(): void {
-      if (this.draft.trim() === '') {
+      if ('' === this.draft.trim()) {
         return
       }
 
@@ -364,27 +364,28 @@ function findCommonPrefix(values: string[]): string {
 }
 
 function isHistoryKey(key: string): key is HistoryKey {
-  return key === 'ArrowDown' || key === 'ArrowUp'
+  return 'ArrowDown' === key || 'ArrowUp' === key
 }
 
 function isEditableTarget(target: EventTarget | null): boolean {
   return (
     target instanceof Element &&
-    target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])') !== null
+    null !== target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')
   )
 }
 
 function isInteractiveTarget(target: EventTarget | null): boolean {
   return (
     target instanceof Element &&
-    target.closest(
-      'a, button, input, textarea, select, option, summary, [contenteditable]:not([contenteditable="false"]), [role="button"], [role="link"]',
-    ) !== null
+    null !==
+      target.closest(
+        'a, button, input, textarea, select, option, summary, [contenteditable]:not([contenteditable="false"]), [role="button"], [role="link"]',
+      )
   )
 }
 
 function isPrintableKey(event: KeyboardEvent): boolean {
-  return event.key.length === 1
+  return 1 === event.key.length
 }
 
 function removeLastCharacter(value: string): string {

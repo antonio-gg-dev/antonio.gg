@@ -9,7 +9,7 @@
       </div>
 
       <CustomScrollbar
-        v-if="targetElement !== null"
+        v-if="null !== targetElement"
         :variant="contentVariant"
         :orientation="contentOrientation"
         :target-element="targetElement"

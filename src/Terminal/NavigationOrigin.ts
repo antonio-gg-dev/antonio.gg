@@ -1,6 +1,6 @@
 const navigationOrigins = new WeakMap<MouseEvent, string>()
 
-if (typeof window !== 'undefined') {
+if ('undefined' !== typeof window) {
   window.addEventListener(
     'click',
     (event) => {

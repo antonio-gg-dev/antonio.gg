@@ -26,7 +26,7 @@ un menú principal: muestra todas las secciones disponibles y el comando necesar
     >
       <td>
         <a
-          :href="command.type === 'navigation' ? command.url : '#'"
+          :href="'navigation' === command.type ? command.url : '#'"
           @click="handleCommandClick($event, command)"
         >
           {{ command.command }}
@@ -52,7 +52,7 @@ import { data as commands } from './commands.data'
 const publicCommands = commands.filter((command) => command.isPublic && command.isPrimary)
 
 function handleCommandClick(event: MouseEvent, command: CommandDefinition): void {
-  if (command.type === 'navigation') {
+  if ('navigation' === command.type) {
     return
   }
 

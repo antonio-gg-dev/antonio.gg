@@ -38,7 +38,7 @@ export default defineComponent({
   mounted() {
     this.target = document.getElementById(this.targetId)
 
-    if (this.target === null) {
+    if (null === this.target) {
       return
     }
 
@@ -63,7 +63,7 @@ export default defineComponent({
   },
 
   beforeUnmount() {
-    if (this.target !== null && this.scrollListener !== null) {
+    if (null !== this.target && null !== this.scrollListener) {
       this.target.removeEventListener('scroll', this.scrollListener)
     }
 
@@ -72,7 +72,7 @@ export default defineComponent({
 
   methods: {
     scrollToBottom(): void {
-      if (this.target === null) {
+      if (null === this.target) {
         return
       }
 
@@ -81,7 +81,7 @@ export default defineComponent({
     },
 
     updateVisibility(): void {
-      if (this.target === null) {
+      if (null === this.target) {
         this.visible = false
 
         return

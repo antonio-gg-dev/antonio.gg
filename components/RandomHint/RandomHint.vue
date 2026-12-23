@@ -25,8 +25,8 @@ export default defineComponent({
           const frequency = hints[name]
 
           if (
-            name.trim() === '' ||
-            name === 'default' ||
+            '' === name.trim() ||
+            'default' === name ||
             !Number.isFinite(frequency) ||
             frequency <= 0 ||
             frequency > 100

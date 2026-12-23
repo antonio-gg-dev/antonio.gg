@@ -42,7 +42,7 @@ const meta = {
         void nextTick(() => {
           const surface = document.getElementById(args.targetId)
 
-          if (surface !== null) {
+          if (null !== surface) {
             surface.scrollLeft = args.initialScrollLeft
             surface.scrollTop = args.initialScrollTop
           }

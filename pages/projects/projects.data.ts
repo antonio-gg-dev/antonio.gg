@@ -29,7 +29,7 @@ export default createContentLoader<Project[]>('./projects/*.md', {
 
   transform(projects) {
     return projects
-      .filter((project) => project.url !== '/projects/')
+      .filter((project) => '/projects/' !== project.url)
       .map((project): Project => {
         const frontmatter = project.frontmatter as ProjectFrontmatter
 

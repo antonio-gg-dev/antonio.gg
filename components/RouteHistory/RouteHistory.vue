@@ -9,12 +9,12 @@
       :key="item.key"
     >
       <RouteHistoryEntry
-        v-if="item.type === 'route'"
+        v-if="'route' === item.type"
         :entry="item.entry"
         :current="item.entry.id === currentEntry.id"
       />
       <div
-        v-else-if="item.type === 'command'"
+        v-else-if="'command' === item.type"
         class="route-history__terminal-line"
       >
         <span class="route-history__prompt-label">
@@ -26,7 +26,7 @@
         <span class="route-history__terminal-command">{{ item.command }}</span>
       </div>
       <div
-        v-else-if="item.type === 'hint'"
+        v-else-if="'hint' === item.type"
         class="route-history__terminal-line route-history__terminal-hint"
         role="note"
       >
@@ -94,7 +94,7 @@ export default defineComponent({
       commands,
       // The pages contain components and refs that Vue must not make reactive or unwrap.
       terminal: markRaw(createTerminal(initialEntry)),
-      promptVisible: data.frontmatter.value.route_history_prompt !== false,
+      promptVisible: false !== data.frontmatter.value.route_history_prompt,
       previousAfterRouteChange: undefined as Router['onAfterRouteChange'],
       documentClickListener: null as ((event: MouseEvent) => void) | null,
       routeHistoryListener: null as ((event: Event) => void) | null,
@@ -116,7 +116,7 @@ export default defineComponent({
   },
 
   created() {
-    if (typeof window !== 'undefined') {
+    if ('undefined' !== typeof window) {
       this.routeHistoryListener = (event: Event) => {
         this.handleRouteHistoryEvent(event)
       }
@@ -159,10 +159,10 @@ export default defineComponent({
   beforeUnmount() {
     this.vitePressRouter.onAfterRouteChange = this.previousAfterRouteChange
 
-    if (this.documentClickListener !== null) {
+    if (null !== this.documentClickListener) {
       window.removeEventListener('click', this.documentClickListener)
     }
-    if (this.routeHistoryListener !== null) {
+    if (null !== this.routeHistoryListener) {
       window.removeEventListener('route-history', this.routeHistoryListener)
     }
   },
@@ -172,7 +172,7 @@ export default defineComponent({
       const previousEntry = this.currentEntry
       const previousElement = findEntryElement(this.getContainer(), previousEntry.id)
 
-      if (previousElement !== null) {
+      if (null !== previousElement) {
         archiveEntry(previousElement, previousEntry)
       }
 
@@ -195,7 +195,7 @@ export default defineComponent({
         return
       }
 
-      if (definition.type === 'clear') {
+      if ('clear' === definition.type) {
         this.clearHistory()
 
         return
@@ -231,7 +231,7 @@ export default defineComponent({
 
     handleDocumentClick(event: MouseEvent): void {
       if (
-        event.button !== 0 ||
+        0 !== event.button ||
         event.ctrlKey ||
         event.shiftKey ||
         event.altKey ||
@@ -243,7 +243,7 @@ export default defineComponent({
 
       const link = event.target.closest<HTMLAnchorElement>('a')
 
-      if (link === null) {
+      if (null === link) {
         return
       }
 
@@ -252,9 +252,9 @@ export default defineComponent({
 
       if (
         archivedEntryId !== undefined &&
-        archivedEntryId !== '' &&
+        '' !== archivedEntryId &&
         archivedAnchor !== undefined &&
-        archivedAnchor !== ''
+        '' !== archivedAnchor
       ) {
         event.preventDefault()
         scrollToArchivedAnchor(this.getContainer(), Number(archivedEntryId), archivedAnchor)
@@ -268,14 +268,14 @@ export default defineComponent({
 
       const href = link.getAttribute('href')
 
-      if (href === null || href === '') {
+      if (null === href || '' === href) {
         return
       }
 
       const targetUrl = new URL(href, link.baseURI)
       const navigationOrigin = getNavigationOrigin(event)
 
-      if (navigationOrigin === null) {
+      if (null === navigationOrigin) {
         return
       }
 
@@ -285,7 +285,7 @@ export default defineComponent({
         targetUrl.origin !== originUrl.origin ||
         targetUrl.pathname !== originUrl.pathname ||
         targetUrl.search !== originUrl.search ||
-        targetUrl.hash !== ''
+        '' !== targetUrl.hash
       ) {
         return
       }
@@ -297,7 +297,7 @@ export default defineComponent({
     },
 
     handleRouteHistoryCommand(event: Event): void {
-      if (event instanceof CustomEvent && typeof event.detail === 'string') {
+      if (event instanceof CustomEvent && 'string' === typeof event.detail) {
         this.executeCommand(event.detail)
       }
     },
@@ -309,17 +309,17 @@ export default defineComponent({
     },
 
     handleRouteHistoryEvent(event: Event): void {
-      if (!(event instanceof CustomEvent) || typeof event.detail !== 'object' || event.detail === null) {
+      if (!(event instanceof CustomEvent) || 'object' !== typeof event.detail || null === event.detail) {
         return
       }
 
       const detail = event.detail as { action?: string; preserveCurrentRoute?: boolean; visible?: boolean }
 
-      if (detail.action === 'clear') {
-        this.clearHistory(detail.preserveCurrentRoute === true)
-      } else if (detail.action === 'set-prompt-visible' && typeof detail.visible === 'boolean') {
+      if ('clear' === detail.action) {
+        this.clearHistory(true === detail.preserveCurrentRoute)
+      } else if ('set-prompt-visible' === detail.action && 'boolean' === typeof detail.visible) {
         this.promptVisible = detail.visible
-      } else if (detail.action === 'scroll-to-bottom') {
+      } else if ('scroll-to-bottom' === detail.action) {
         void this.$nextTick(() => {
           this.scrollToBottom()
         })
@@ -356,7 +356,7 @@ export default defineComponent({
     scrollToBottom(): void {
       const scrollContainer = document.querySelector<HTMLElement>('.layout__surface')
 
-      if (scrollContainer === null) {
+      if (null === scrollContainer) {
         window.scrollTo(0, document.documentElement.scrollHeight)
 
         return
@@ -417,14 +417,14 @@ function updateDataSnapshot(snapshot: VitePressData<unknown>, data: VitePressDat
 function scrollToEntry(container: HTMLElement | null, entry: RouteHistoryItem): void {
   const entryElement = findEntryElement(container, entry.id)
 
-  if (entryElement !== null) {
+  if (null !== entryElement) {
     scrollToElement(findAnchor(entryElement, entry.hash) ?? entryElement)
   }
 }
 
 function scrollToArchivedAnchor(container: HTMLElement | null, entryId: number, anchor: string): void {
   const entryElement = findEntryElement(container, entryId)
-  const target = entryElement === null ? undefined : findArchivedAnchor(entryElement, entryId, anchor)
+  const target = null === entryElement ? undefined : findArchivedAnchor(entryElement, entryId, anchor)
 
   if (target !== undefined) {
     scrollToElement(target)
@@ -434,7 +434,7 @@ function scrollToArchivedAnchor(container: HTMLElement | null, entryId: number, 
 function scrollToElement(element: HTMLElement): void {
   const scrollContainer = document.querySelector<HTMLElement>('.layout__surface')
 
-  if (scrollContainer === null) {
+  if (null === scrollContainer) {
     const top = window.scrollY + element.getBoundingClientRect().top
     window.scrollTo(0, top)
 

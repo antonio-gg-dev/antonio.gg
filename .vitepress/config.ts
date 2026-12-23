@@ -37,7 +37,7 @@ export default defineConfig({
     const socialImage = getAbsoluteUrl(frontmatter.cover_url)
     const socialImageAlt = getFrontmatterString(frontmatter.cover_alt)
     const socialImageAltHead: HeadConfig[] =
-      socialImageAlt === ''
+      '' === socialImageAlt
         ? []
         : [
             [
@@ -158,10 +158,10 @@ export default defineConfig({
         const linkOpen = tokens
           .slice(0, index)
           .reverse()
-          .find((token) => token.type === 'link_open')
+          .find((token) => 'link_open' === token.type)
         const closingTag = renderLinkClose?.(...args) ?? renderer.renderToken(tokens, index, options)
 
-        if (linkOpen?.attrGet('target') !== '_blank') {
+        if ('_blank' !== linkOpen?.attrGet('target')) {
           return closingTag
         }
 
@@ -198,7 +198,7 @@ export default defineConfig({
 })
 
 function getAbsoluteUrl(value: unknown): string {
-  if (typeof value !== 'string' || value.trim() === '') {
+  if ('string' !== typeof value || '' === value.trim()) {
     return new URL('/images/og-image.png', `${siteUrl}/`).href
   }
 
@@ -206,5 +206,5 @@ function getAbsoluteUrl(value: unknown): string {
 }
 
 function getFrontmatterString(value: unknown): string {
-  return typeof value === 'string' ? value : ''
+  return 'string' === typeof value ? value : ''
 }

@@ -32,7 +32,7 @@ export function archiveEntry(element: HTMLElement, entry: Pick<RouteHistoryItem,
   element.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
     const anchor = link.getAttribute('href')?.slice(1)
 
-    if (anchor === undefined || anchor === '') {
+    if (anchor === undefined || '' === anchor) {
       return
     }
 
@@ -46,7 +46,7 @@ export function archiveEntry(element: HTMLElement, entry: Pick<RouteHistoryItem,
 export function findAnchor(element: HTMLElement, hash: string): HTMLElement | undefined {
   const id = decodeAnchor(hash.slice(1))
 
-  return id === '' ? undefined : findById(element, id)
+  return '' === id ? undefined : findById(element, id)
 }
 
 export function findArchivedAnchor(element: HTMLElement, entryId: number, anchor: string): HTMLElement | undefined {

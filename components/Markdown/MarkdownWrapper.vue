@@ -41,14 +41,14 @@ export default defineComponent({
   },
   computed: {
     result() {
-      if (this.markdownIt === null) {
+      if (null === this.markdownIt) {
         return ''
       }
 
       return this.markdownIt.render(this.template)
     },
     code() {
-      if (this.highlighter === null) {
+      if (null === this.highlighter) {
         return ''
       }
 

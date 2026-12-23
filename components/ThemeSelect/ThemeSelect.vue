@@ -31,7 +31,7 @@ export default defineComponent({
     themes(): Theme[] {
       const themes = Theme.all()
 
-      if (this.appearance.customTheme === null) {
+      if (null === this.appearance.customTheme) {
         return Object.values(themes)
       }
 

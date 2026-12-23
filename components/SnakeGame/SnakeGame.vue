@@ -348,7 +348,7 @@ export default defineComponent({
     },
 
     handleScreenPointerdown(event: PointerEvent): void {
-      if (!this.active || event.pointerType !== 'touch') {
+      if (!this.active || 'touch' !== event.pointerType) {
         return
       }
 
@@ -373,7 +373,7 @@ export default defineComponent({
 
     handleScreenPointermove(event: PointerEvent): void {
       if (
-        event.pointerType !== 'touch' ||
+        'touch' !== event.pointerType ||
         this.touchPointerId !== event.pointerId ||
         !this.touchStartedInPlaying ||
         this.touchDirection === undefined
@@ -416,7 +416,7 @@ export default defineComponent({
     },
 
     finishScreenPointer(event: PointerEvent): void {
-      if (event.pointerType !== 'touch' || this.touchPointerId !== event.pointerId) {
+      if ('touch' !== event.pointerType || this.touchPointerId !== event.pointerId) {
         return
       }
 

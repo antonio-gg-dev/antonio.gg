@@ -27,28 +27,28 @@ export default createContentLoader<CommandDefinition[]>('./**/*.md', {
         return
       }
 
-      if (!Array.isArray(pageCommands) || pageCommands.length === 0) {
+      if (!Array.isArray(pageCommands) || 0 === pageCommands.length) {
         throw new Error(`The "command" frontmatter in ${page.url} must be a non-empty array.`)
       }
 
-      if (pageCommandPublic !== undefined && typeof pageCommandPublic !== 'boolean') {
+      if (pageCommandPublic !== undefined && 'boolean' !== typeof pageCommandPublic) {
         throw new Error(`The "command_public" frontmatter in ${page.url} must be a boolean.`)
       }
 
       if (
         pageCommandDescription !== undefined &&
-        (typeof pageCommandDescription !== 'string' || pageCommandDescription.trim() === '')
+        ('string' !== typeof pageCommandDescription || '' === pageCommandDescription.trim())
       ) {
         throw new Error(`The "command_description" frontmatter in ${page.url} must be a non-empty string.`)
       }
 
-      if (pageCommandPublic === true && pageCommandDescription === undefined) {
+      if (true === pageCommandPublic && pageCommandDescription === undefined) {
         throw new Error(`Public commands in ${page.url} must define "command_description" frontmatter.`)
       }
 
       if (
         pageCommandUrls !== undefined &&
-        (typeof pageCommandUrls !== 'object' || pageCommandUrls === null || Array.isArray(pageCommandUrls))
+        ('object' !== typeof pageCommandUrls || null === pageCommandUrls || Array.isArray(pageCommandUrls))
       ) {
         throw new Error(`The "command_urls" frontmatter in ${page.url} must be an object.`)
       }
@@ -56,7 +56,7 @@ export default createContentLoader<CommandDefinition[]>('./**/*.md', {
       const commandUrls = pageCommandUrls as Record<string, unknown> | undefined
 
       pageCommands.forEach((pageCommand: unknown, index: number) => {
-        if (typeof pageCommand !== 'string' || pageCommand.trim() === '') {
+        if ('string' !== typeof pageCommand || '' === pageCommand.trim()) {
           throw new Error(`Every command in ${page.url} must be a non-empty string.`)
         }
 
@@ -71,7 +71,7 @@ export default createContentLoader<CommandDefinition[]>('./**/*.md', {
 
         if (
           commandUrl !== undefined &&
-          (typeof commandUrl !== 'string' || !commandUrl.startsWith('/') || commandUrl.startsWith('//'))
+          ('string' !== typeof commandUrl || !commandUrl.startsWith('/') || commandUrl.startsWith('//'))
         ) {
           throw new Error(`The URL for "${command}" in ${page.url} must be an internal absolute path.`)
         }
@@ -81,9 +81,9 @@ export default createContentLoader<CommandDefinition[]>('./**/*.md', {
           type: 'navigation',
           command,
           url: commandUrl ?? page.url,
-          description: typeof pageCommandDescription === 'string' ? pageCommandDescription.trim() : null,
-          isPrimary: index === 0,
-          isPublic: pageCommandPublic === true,
+          description: 'string' === typeof pageCommandDescription ? pageCommandDescription.trim() : null,
+          isPrimary: 0 === index,
+          isPublic: true === pageCommandPublic,
         })
       })
 

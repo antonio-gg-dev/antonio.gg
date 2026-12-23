@@ -128,7 +128,7 @@ function readThemeValue(value: unknown, key?: string): string {
     return readThemeValue(value[key])
   }
 
-  if (typeof value !== 'string') {
+  if ('string' !== typeof value) {
     throw new TypeError('Expected Tailwind theme value to be a string.')
   }
 
@@ -136,7 +136,7 @@ function readThemeValue(value: unknown, key?: string): string {
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
+  return 'object' === typeof value && null !== value && !Array.isArray(value)
 }
 
 function generateZIndexes(negative: string[], positive: string[]): Record<string, string> {

@@ -49,7 +49,7 @@ class AppearanceService {
   private readonly storageListener = (event: StorageEvent): void => {
     if (event.key === AppearanceService.storageKey) {
       this.load(event.newValue)
-    } else if (event.key === null) {
+    } else if (null === event.key) {
       this.load(null)
     }
   }
@@ -127,13 +127,13 @@ class AppearanceService {
   private parse(value: string | null): Appearance {
     const fallback = this.createFallbackAppearance()
 
-    if (value === null) {
+    if (null === value) {
       return fallback
     }
 
     const legacyTheme = this.createTheme(value)
 
-    if (legacyTheme !== null) {
+    if (null !== legacyTheme) {
       return new Appearance(
         legacyTheme,
         null,
@@ -155,7 +155,7 @@ class AppearanceService {
       const readEffect = (effect: AppearanceEffect, defaultValue: boolean): boolean => {
         const storedEffect = stored[effect]
 
-        if (typeof storedEffect === 'boolean') {
+        if ('boolean' === typeof storedEffect) {
           return storedEffect
         }
 
@@ -164,7 +164,7 @@ class AppearanceService {
 
       const customTheme = this.createCustomTheme(stored)
       const theme =
-        typeof stored.theme === 'string'
+        'string' === typeof stored.theme
           ? (this.createTheme(stored.theme, customTheme) ?? fallback.theme)
           : fallback.theme
 
@@ -216,7 +216,7 @@ class AppearanceService {
       sweep: appearance.sweep,
     }
 
-    if (appearance.customTheme !== null) {
+    if (null !== appearance.customTheme) {
       Object.assign(stored, this.toStoredCustomTheme(appearance.customTheme))
     }
 
@@ -228,7 +228,7 @@ class AppearanceService {
   }
 
   private isRecord(value: unknown): value is Record<string, unknown> {
-    return typeof value === 'object' && value !== null && !Array.isArray(value)
+    return 'object' === typeof value && null !== value && !Array.isArray(value)
   }
 
   private applyThemeProperties(theme: Theme): void {
@@ -287,7 +287,7 @@ class AppearanceService {
   }
 
   private isColor(value: unknown): value is string {
-    return typeof value === 'string' && /^#[\dA-Fa-f]{6}$/.test(value)
+    return 'string' === typeof value && /^#[\dA-Fa-f]{6}$/.test(value)
   }
 }
 
