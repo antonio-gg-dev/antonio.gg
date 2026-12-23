@@ -8,29 +8,74 @@
       <legend class="theme-colors__legend">{{ group.name }}</legend>
 
       <div class="theme-colors__fields">
-        <label
+        <div
           v-for="color in group.colors"
           :key="color.id"
           class="theme-colors__field"
         >
-          <input
-            class="theme-colors__input"
-            type="color"
-            :value="color.value"
-            :aria-label="color.ariaLabel"
-            @input="activateColor(color.id, $event)"
-          />
-          <span>{{ color.label }}</span>
-        </label>
+          <label class="theme-colors__label">
+            <input
+              class="theme-colors__input"
+              type="color"
+              :value="color.value"
+              :aria-label="color.ariaLabel"
+              @input="activateColor(color.id, $event)"
+            />
+            <span>{{ color.label }}</span>
+          </label>
+
+          <span
+            v-if="null !== color.contrast"
+            :class="{
+              'theme-colors__contrast': true,
+              [`theme-colors__contrast--${color.contrast.level}`]: true,
+            }"
+            role="img"
+            :title="contrastTitle(color.contrast)"
+          >
+            <component
+              :is="contrastLevels[color.contrast.level].icon"
+              aria-hidden="true"
+              class="theme-colors__contrast-icon"
+            />
+          </span>
+        </div>
       </div>
     </fieldset>
   </div>
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue'
+import { defineComponent, type Component } from 'vue'
+import BadgeCheckIcon from '@/components/Icons/BadgeCheckIcon.vue'
+import CheckCircleIcon from '@/components/Icons/CheckCircleIcon.vue'
+import ExclamationTriangleIcon from '@/components/Icons/ExclamationTriangleIcon.vue'
+import OctagonTimesIcon from '@/components/Icons/OctagonTimesIcon.vue'
 import { ThemeColor, type Theme } from '@/src/Appearance/Theme'
 import { appearanceService } from '@/src/Appearance/AppearanceService'
+import { type ColorContrast, ContrastLevel, themeColorContrast } from '@/src/Appearance/ThemeContrast'
+
+const contrastLevels: Record<ContrastLevel, { label: string; icon: Component }> = {
+  [ContrastLevel.Fail]: {
+    label: 'No pasa',
+    icon: OctagonTimesIcon,
+  },
+
+  [ContrastLevel.LargeText]: {
+    label: 'Solo texto grande',
+    icon: ExclamationTriangleIcon,
+  },
+
+  [ContrastLevel.AA]: {
+    label: 'AA',
+    icon: CheckCircleIcon,
+  },
+
+  [ContrastLevel.AAA]: {
+    label: 'AAA',
+    icon: BadgeCheckIcon,
+  },
+}
 
 const colorGroups: Array<{
   name: string
@@ -97,8 +142,21 @@ const colorGroups: Array<{
   },
 ]
 
+const colorLabels: Record<string, string> = Object.fromEntries(
+  colorGroups
+    .flatMap((group) => group.colors)
+    .map((color) => [
+      color.id,
+      color.label,
+    ]),
+)
+
 export default defineComponent({
   computed: {
+    contrastLevels() {
+      return contrastLevels
+    },
+
     theme(): Theme {
       return appearanceService.appearance.theme
     },
@@ -109,12 +167,22 @@ export default defineComponent({
         colors: group.colors.map((color) => ({
           ...color,
           value: this.theme[color.id],
+          contrast: themeColorContrast(this.theme, color.id),
         })),
       }))
     },
   },
 
   methods: {
+    contrastTitle(contrast: ColorContrast): string {
+      const ratioFormat = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2 })
+
+      return [
+        contrastLevels[contrast.level].label,
+        ...contrast.insufficientPairs.map((pair) => `${colorLabels[pair.color]}: ${ratioFormat.format(pair.ratio)}:1`),
+      ].join('\n')
+    },
+
     activateColor(color: ThemeColor, event: Event): void {
       if (!(event.target instanceof HTMLInputElement)) {
         return
@@ -151,7 +219,35 @@ export default defineComponent({
   }
 
   &__field {
+    @apply flex items-center gap-4;
+  }
+
+  &__label {
     @apply flex cursor-pointer items-center gap-4;
+  }
+
+  &__contrast {
+    @apply shrink-0;
+
+    &--fail {
+      @apply text-danger-emphasis;
+    }
+
+    &--large-text {
+      @apply text-warning-emphasis;
+    }
+
+    &--aa {
+      @apply text-info-emphasis;
+    }
+
+    &--aaa {
+      @apply text-success-emphasis;
+    }
+  }
+
+  &__contrast-icon {
+    @apply h-5 w-5;
   }
 
   &__input {
