@@ -65,6 +65,27 @@ test('a custom theme is light when its background is barely lighter than its for
   expect(theme.colorScheme).toBe(ColorScheme.Light)
 })
 
+test('every semantic color of P1 Phosphor is different', () => {
+  const theme = Theme.p1Phosphor()
+
+  const colors = new Set([
+    theme.danger,
+    theme.dangerEmphasis,
+    theme.success,
+    theme.successEmphasis,
+    theme.warning,
+    theme.warningEmphasis,
+    theme.primary,
+    theme.primaryEmphasis,
+    theme.accent,
+    theme.accentEmphasis,
+    theme.info,
+    theme.infoEmphasis,
+  ])
+
+  expect(colors.size).toBe(12)
+})
+
 test('exposes the color scheme and the colors as CSS properties', () => {
   expect(Theme.solaris().toCssProperties()).toMatchObject({
     'color-scheme': 'light',
