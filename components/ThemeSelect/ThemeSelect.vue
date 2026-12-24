@@ -36,6 +36,8 @@ export default defineComponent({
       }
 
       return [
+        themes[ThemeId.Arrakis],
+        themes[ThemeId.Atlantis],
         themes[ThemeId.Chocula],
         themes[ThemeId.Mambo],
         themes[ThemeId.P1Phosphor],

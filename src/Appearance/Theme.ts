@@ -6,6 +6,8 @@ extend([a11yPlugin])
 const BLACK = '#000000'
 
 export enum ThemeId {
+  Arrakis = 'arrakis',
+  Atlantis = 'atlantis',
   Chocula = 'chocula',
   Mambo = 'mambo',
   P1Phosphor = 'p1-phosphor',
@@ -70,11 +72,63 @@ export class Theme {
 
   public static all(): Record<PresetThemeId, Theme> {
     return {
+      [ThemeId.Arrakis]: Theme.arrakis(),
+      [ThemeId.Atlantis]: Theme.atlantis(),
       [ThemeId.Chocula]: Theme.chocula(),
       [ThemeId.Mambo]: Theme.mambo(),
       [ThemeId.P1Phosphor]: Theme.p1Phosphor(),
       [ThemeId.Solaris]: Theme.solaris(),
     }
+  }
+
+  public static arrakis(): Theme {
+    return new Theme(
+      ThemeId.Arrakis,
+      'Arrakis',
+      ColorScheme.Light,
+      '#1A0D00',
+      '#FFFAF0',
+      '#2B1600',
+      '#FFF0D6',
+      '#6A4A29',
+      '#8F0000',
+      '#A70000',
+      '#005007',
+      '#005E08',
+      '#584100',
+      '#674C00',
+      '#002DC2',
+      '#0022FC',
+      '#830069',
+      '#99007A',
+      '#004C52',
+      '#00596B',
+    )
+  }
+
+  public static atlantis(): Theme {
+    return new Theme(
+      ThemeId.Atlantis,
+      'Atlantis',
+      ColorScheme.Dark,
+      '#000000',
+      '#021B2B',
+      '#E8FAFF',
+      '#07293D',
+      '#87B9CB',
+      '#FF9585',
+      '#FFB9BC',
+      '#63C763',
+      '#63E563',
+      '#D0BC00',
+      '#EFEF00',
+      '#4DBBFF',
+      '#B0CCFF',
+      '#F78FE7',
+      '#FEBAD7',
+      '#00D3D0',
+      '#70E9F3',
+    )
   }
 
   public static chocula(): Theme {

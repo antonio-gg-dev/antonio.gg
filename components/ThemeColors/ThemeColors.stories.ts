@@ -37,6 +37,26 @@ export const default_sm: StoryObj<typeof ThemeColors> = {
   },
 }
 
+export const arrakis: StoryObj<typeof ThemeColors> = {
+  globals: {
+    theme: ThemeId.Arrakis,
+  },
+
+  beforeEach() {
+    appearanceService.activateTheme(Theme.arrakis())
+  },
+}
+
+export const atlantis: StoryObj<typeof ThemeColors> = {
+  globals: {
+    theme: ThemeId.Atlantis,
+  },
+
+  beforeEach() {
+    appearanceService.activateTheme(Theme.atlantis())
+  },
+}
+
 export const chocula: StoryObj<typeof ThemeColors> = {
   globals: {
     theme: ThemeId.Chocula,

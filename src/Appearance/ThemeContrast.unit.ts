@@ -147,6 +147,21 @@ test.each(accessibleThemeProvider())('$name has no insufficient pairs', (theme) 
   expect(insufficientPairs).toEqual([])
 })
 
+function highContrastThemeProvider(): Theme[] {
+  return [
+    Theme.arrakis(),
+    Theme.atlantis(),
+  ]
+}
+
+test.each(highContrastThemeProvider())('every color of $name reaches AAA', (theme) => {
+  const colors = Object.values(ThemeColor).filter((color) => ThemeColor.Bezel !== color)
+
+  const levels = colors.map((color) => themeColorContrast(theme, color)?.level)
+
+  expect(levels).toEqual(colors.map(() => ContrastLevel.AAA))
+})
+
 test('background and neutral are not compared with each other', () => {
   const theme = Theme.custom(Theme.chocula(), {
     background: '#000000',

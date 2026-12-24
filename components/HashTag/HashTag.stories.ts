@@ -81,3 +81,11 @@ export const all_colors_solaris: Story = {
     theme: ThemeId.Solaris,
   },
 }
+
+export const all_colors_arrakis: Story = {
+  ...all_colors,
+
+  globals: {
+    theme: ThemeId.Arrakis,
+  },
+}
