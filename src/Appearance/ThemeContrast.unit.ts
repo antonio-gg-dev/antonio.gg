@@ -65,7 +65,9 @@ test('a color without insufficient pairs only has a level', () => {
 })
 
 test('a pair between 3 and 4.5 is insufficient', () => {
-  expect(themeColorContrast(Theme.mambo(), ThemeColor.Warning)).toEqual({
+  const theme = Theme.custom(Theme.mambo(), { background: '#2E3436', neutral: '#3B4040', warning: '#C4A000' })
+
+  expect(themeColorContrast(theme, ThemeColor.Warning)).toEqual({
     level: ContrastLevel.LargeText,
     insufficientPairs: [{ color: ThemeColor.Neutral, ratio: 4.2 }],
   })
@@ -131,6 +133,7 @@ test.each(pairedColorProvider())('the pairs of %s with background and neutral co
 function accessibleThemeProvider(): Theme[] {
   return [
     Theme.chocula(),
+    Theme.mambo(),
     Theme.p1Phosphor(),
   ]
 }

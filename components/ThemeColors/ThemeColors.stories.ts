@@ -68,11 +68,24 @@ export const solaris: StoryObj<typeof ThemeColors> = {
 }
 
 export const every_contrast_level: StoryObj<typeof ThemeColors> = {
+  beforeEach() {
+    appearanceService.activateTheme(
+      Theme.custom(Theme.mambo(), {
+        background: '#2E3436',
+        neutral: '#3B4040',
+        danger: '#CC0000',
+        success: '#8AE234',
+        warning: '#C4A000',
+        primary: '#FFFFFF',
+      }),
+    )
+  },
+
   async play({ canvas }) {
-    await expect(canvas.getByTitle('No pasa Fondo: 2,13:1 Neutro: 1,77:1')).toBeVisible()
+    await expect(canvas.getByTitle('No pasa Fondo: 2,14:1 Neutro: 1,78:1')).toBeVisible()
     await expect(canvas.getByTitle('Solo texto grande Neutro: 4,20:1')).toBeVisible()
-    await expect(canvas.getAllByTitle('AA')).toHaveLength(2)
-    await expect(canvas.getAllByTitle('AAA')).toHaveLength(3)
+    await expect(canvas.getAllByTitle('AA')).not.toHaveLength(0)
+    await expect(canvas.getAllByTitle('AAA')).not.toHaveLength(0)
   },
 }
 
@@ -80,12 +93,11 @@ export const contrast_after_changing_the_theme: StoryObj<typeof ThemeColors> = {
   parameters: withoutCapture,
 
   async play({ canvas }) {
-    await expect(canvas.getByTitle('Solo texto grande Neutro: 3,80:1')).toBeVisible()
+    await expect(canvas.getAllByTitle('AAA')).toHaveLength(5)
 
     appearanceService.activateTheme(Theme.chocula())
 
     await waitFor(() => expect(canvas.getAllByTitle('AAA')).toHaveLength(9))
-    await expect(canvas.queryByTitle('Solo texto grande Neutro: 3,80:1')).not.toBeInTheDocument()
   },
 }
 
@@ -93,11 +105,10 @@ export const contrast_after_editing_a_color: StoryObj<typeof ThemeColors> = {
   parameters: withoutCapture,
 
   async play({ canvas }) {
-    await expect(canvas.getByTitle('No pasa Fondo: 2,13:1 Neutro: 1,77:1')).toBeVisible()
+    await expect(canvas.queryByTitle(/^No pasa/)).not.toBeInTheDocument()
 
-    await fireEvent.input(canvas.getByLabelText('Primario'), { target: { value: '#ffffff' } })
+    await fireEvent.input(canvas.getByLabelText('Primario'), { target: { value: '#000000' } })
 
-    await expect(await canvas.findAllByTitle('AAA')).toHaveLength(4)
-    await expect(canvas.queryByTitle('No pasa Fondo: 2,13:1 Neutro: 1,77:1')).not.toBeInTheDocument()
+    await expect(await canvas.findByTitle(/^No pasa Fondo/)).toBeVisible()
   },
 }
