@@ -90,6 +90,6 @@ test('exposes the color scheme and the colors as CSS properties', () => {
   expect(Theme.solaris().toCssProperties()).toMatchObject({
     'color-scheme': 'light',
     '--color-background': '#FDF6E3',
-    '--color-info-emphasis': '#2AA198',
+    '--color-info-emphasis': '#1E746C',
   })
 })

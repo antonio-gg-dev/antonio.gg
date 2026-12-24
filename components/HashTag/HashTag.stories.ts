@@ -1,5 +1,6 @@
 import { type Meta, type StoryObj } from '@storybook/vue3-vite'
 import HashTag from '@/components/HashTag/HashTag.vue'
+import { ThemeId } from '@/src/Appearance/Theme'
 
 const meta = {
   component: HashTag,
@@ -70,5 +71,13 @@ export const all_colors: Story = {
         </div>
       `,
     }
+  },
+}
+
+export const all_colors_solaris: Story = {
+  ...all_colors,
+
+  globals: {
+    theme: ThemeId.Solaris,
   },
 }

@@ -135,6 +135,7 @@ function accessibleThemeProvider(): Theme[] {
     Theme.chocula(),
     Theme.mambo(),
     Theme.p1Phosphor(),
+    Theme.solaris(),
   ]
 }
 
