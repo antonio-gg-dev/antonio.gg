@@ -472,7 +472,7 @@ export default defineComponent({
     }
 
     &--page {
-      @apply absolute right-0;
+      @apply absolute right-0 z-page-scrollbar;
 
       &#{$p}__scrollbar--horizontal {
         @apply bottom-0 left-0 right-0;

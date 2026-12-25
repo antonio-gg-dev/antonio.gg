@@ -119,6 +119,7 @@ export default {
         'scroll-to-bottom',
         'reading-mode-button',
         'reading-mode-close',
+        'page-scrollbar',
         'tooltip',
         'crt-overlay',
       ],
