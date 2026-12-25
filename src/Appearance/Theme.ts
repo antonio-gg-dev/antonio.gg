@@ -13,6 +13,7 @@ export enum ThemeId {
   P1Phosphor = 'p1-phosphor',
   Custom = 'custom',
   Solaris = 'solaris',
+  Tres = 'tres',
 }
 
 export type PresetThemeId = Exclude<ThemeId, ThemeId.Custom>
@@ -78,6 +79,7 @@ export class Theme {
       [ThemeId.Mambo]: Theme.mambo(),
       [ThemeId.P1Phosphor]: Theme.p1Phosphor(),
       [ThemeId.Solaris]: Theme.solaris(),
+      [ThemeId.Tres]: Theme.tres(),
     }
   }
 
@@ -228,6 +230,31 @@ export class Theme {
       '#BF2A72',
       '#155B59',
       '#1E746C',
+    )
+  }
+
+  public static tres(): Theme {
+    return new Theme(
+      ThemeId.Tres,
+      'TRES',
+      ColorScheme.Dark,
+      '#000000',
+      '#0000AA',
+      '#FFFFFF',
+      '#000080',
+      '#AAAAAA',
+      '#FF0000',
+      '#FF5555',
+      '#00AA00',
+      '#55FF55',
+      '#BF6000',
+      '#FFFF55',
+      '#6666FF',
+      '#55AAFF',
+      '#D600D6',
+      '#FF55FF',
+      '#00AAAA',
+      '#55FFFF',
     )
   }
 

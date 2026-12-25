@@ -87,6 +87,16 @@ export const solaris: StoryObj<typeof ThemeColors> = {
   },
 }
 
+export const tres: StoryObj<typeof ThemeColors> = {
+  globals: {
+    theme: ThemeId.Tres,
+  },
+
+  beforeEach() {
+    appearanceService.activateTheme(Theme.tres())
+  },
+}
+
 export const every_contrast_level: StoryObj<typeof ThemeColors> = {
   beforeEach() {
     appearanceService.activateTheme(

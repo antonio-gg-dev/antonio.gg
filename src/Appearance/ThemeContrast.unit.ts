@@ -168,6 +168,10 @@ test('a theme takes the level of its worst color', () => {
   expect(themeContrastLevel(Theme.custom(Theme.arrakis(), { infoEmphasis: '#FFFFFF' }))).toBe(ContrastLevel.Fail)
 })
 
+test('every color of TRES is readable at least in large text', () => {
+  expect(themeContrastLevel(Theme.tres())).toBe(ContrastLevel.LargeText)
+})
+
 test('background and neutral are not compared with each other', () => {
   const theme = Theme.custom(Theme.chocula(), {
     background: '#000000',
