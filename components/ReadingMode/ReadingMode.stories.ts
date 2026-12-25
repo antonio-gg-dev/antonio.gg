@@ -2,7 +2,7 @@ import ReadingMode from '@/components/ReadingMode/ReadingMode.vue'
 import { Viewport } from '@/config/Viewport'
 import { ThemeId } from '@/src/Appearance/Theme'
 import { type Meta, type StoryObj } from '@storybook/vue3-vite'
-import { expect, fn, userEvent, waitFor } from 'storybook/test'
+import { expect, fireEvent, fn, userEvent, waitFor } from 'storybook/test'
 
 const withoutCapture = { snapshot: { enable: false } }
 
@@ -97,6 +97,29 @@ export const closes_with_the_button: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Cerrar modo lectura' }))
 
     await waitFor(() => expect(args.onClose).toHaveBeenCalledOnce())
+  },
+}
+
+export const announces_the_close_at_once_with_the_button: Story = {
+  parameters: withoutCapture,
+
+  async play({ args, canvas }) {
+    canvas.getByRole<HTMLButtonElement>('button', { name: 'Cerrar modo lectura' }).click()
+
+    await expect(args.onClose).toHaveBeenCalledOnce()
+  },
+}
+
+export const announces_the_close_at_once_with_escape: Story = {
+  parameters: withoutCapture,
+
+  async play({ args, canvas }) {
+    const dialog = canvas.getByRole('dialog')
+
+    void fireEvent(dialog, new Event('cancel', { cancelable: true }))
+
+    await expect(args.onClose).toHaveBeenCalledOnce()
+    await expect(dialog).not.toHaveAttribute('open')
   },
 }
 

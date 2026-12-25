@@ -3,7 +3,7 @@
     ref="dialog"
     class="reading-mode__dialog"
     aria-label="Modo lectura"
-    @close="$emit('close')"
+    @cancel.prevent="closeDialog"
     @mousedown="onMouseDown"
     @mouseup="onMouseUp"
     @click="onClick"
@@ -97,6 +97,7 @@ export default defineComponent({
   methods: {
     closeDialog(): void {
       this.getDialog().close()
+      this.$emit('close')
     },
 
     getContent(): HTMLElement {
