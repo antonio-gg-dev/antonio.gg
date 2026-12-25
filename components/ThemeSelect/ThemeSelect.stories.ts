@@ -14,7 +14,7 @@ export const open_list: StoryObj<typeof ThemeSelect> = {
   async play({ canvas }) {
     await userEvent.click(canvas.getByRole('combobox', { name: 'Tema' }))
 
-    await expect(canvas.getAllByRole('option')).toHaveLength(6)
+    await expect(canvas.getAllByRole('option')).toHaveLength(7)
   },
 }
 
@@ -52,6 +52,7 @@ export const options_with_a_custom_theme: StoryObj<typeof ThemeSelect> = {
       'Buen contraste: el texto se lee bien (nivel AA de las pautas de accesibilidad web WCAG). P1 Phosphor',
       'Contraste insuficiente: cuesta leer el texto.\nEl mínimo recomendado es 4,5:1 (nivel AA de las pautas de accesibilidad web WCAG). Personalizado',
       'Buen contraste: el texto se lee bien (nivel AA de las pautas de accesibilidad web WCAG). Solaris',
+      'Contraste bajo: solo se lee bien el texto grande.\nEl mínimo recomendado es 4,5:1 (nivel AA de las pautas de accesibilidad web WCAG). TRES',
     ])
   },
 }

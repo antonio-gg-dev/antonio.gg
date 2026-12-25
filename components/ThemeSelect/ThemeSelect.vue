@@ -51,6 +51,7 @@ export default defineComponent({
         themes[ThemeId.P1Phosphor],
         this.appearance.customTheme,
         themes[ThemeId.Solaris],
+        themes[ThemeId.Tres],
       ]
     },
 
