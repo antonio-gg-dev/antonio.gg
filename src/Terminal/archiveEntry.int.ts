@@ -67,3 +67,22 @@ test('finds the element of an anchor once its page is archived', () => {
 
   expect(findArchivedAnchor(element, 3, 't%C3%ADtulo')).toBe(element.querySelector('h2'))
 })
+
+test('archiving accepts a textual id for copies that are not part of the history', () => {
+  archiveEntry(element, { id: 'reading-mode', path: '/help' })
+
+  expect(element.querySelector('h2')?.id).toBe('route-history-reading-mode--título')
+  expect(findArchivedAnchor(element, 'reading-mode', 't%C3%ADtulo')).toBe(element.querySelector('h2'))
+})
+
+test('archiving again replaces the previous namespace', () => {
+  archiveEntry(element, { id: 3, path: '/help' })
+  archiveEntry(element, { id: 'reading-mode', path: '/help' })
+
+  expect(element.querySelector('h2')?.id).toBe('route-history-reading-mode--título')
+  expect(element.querySelector('label')?.getAttribute('for')).toBe('route-history-reading-mode--name')
+  expect(element.querySelector<HTMLElement>('.anchor')?.dataset).toMatchObject({
+    routeHistoryEntry: 'reading-mode',
+    routeHistoryAnchor: 't%C3%ADtulo',
+  })
+})
