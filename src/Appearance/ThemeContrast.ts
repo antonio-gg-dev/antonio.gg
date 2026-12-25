@@ -5,7 +5,7 @@ import { ThemeColor, type Theme } from '@/src/Appearance/Theme'
 extend([a11yPlugin])
 
 const LARGE_TEXT_MIN_RATIO = 3
-const AA_MIN_RATIO = 4.5
+export const AA_MIN_RATIO = 4.5
 const AAA_MIN_RATIO = 7
 
 const surfaceColors = [

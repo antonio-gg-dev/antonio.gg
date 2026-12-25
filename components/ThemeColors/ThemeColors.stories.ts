@@ -103,9 +103,15 @@ export const every_contrast_level: StoryObj<typeof ThemeColors> = {
 
   async play({ canvas }) {
     await expect(
-      canvas.getByTitle('Contraste insuficiente: cuesta leer el texto. Fondo: 2,14:1 Neutro: 1,78:1'),
+      canvas.getByTitle(
+        'Contraste insuficiente: cuesta leer el texto con estos colores: - Fondo: 2,14:1 - Neutro: 1,78:1 El mínimo recomendado es 4,5:1 (nivel AA de las pautas de accesibilidad web WCAG).',
+      ),
     ).toBeVisible()
-    await expect(canvas.getByTitle('Contraste bajo: solo se lee bien el texto grande. Neutro: 4,20:1')).toBeVisible()
+    await expect(
+      canvas.getByTitle(
+        'Contraste bajo: solo se lee bien el texto grande con estos colores: - Neutro: 4,20:1 El mínimo recomendado es 4,5:1 (nivel AA de las pautas de accesibilidad web WCAG).',
+      ),
+    ).toBeVisible()
     await expect(
       canvas.getAllByTitle('Buen contraste: el texto se lee bien (nivel AA de las pautas de accesibilidad web WCAG).'),
     ).not.toHaveLength(0)
@@ -143,10 +149,12 @@ export const contrast_after_editing_a_color: StoryObj<typeof ThemeColors> = {
   parameters: withoutCapture,
 
   async play({ canvas }) {
-    await expect(canvas.queryByTitle(/^Contraste insuficiente: cuesta leer el texto\./)).not.toBeInTheDocument()
+    await expect(canvas.queryByTitle(/^Contraste insuficiente/)).not.toBeInTheDocument()
 
     await fireEvent.input(canvas.getByLabelText('Primario'), { target: { value: '#000000' } })
 
-    await expect(await canvas.findByTitle(/^Contraste insuficiente: cuesta leer el texto\. Fondo/)).toBeVisible()
+    await expect(
+      await canvas.findByTitle(/^Contraste insuficiente: cuesta leer el texto con estos colores: - Fondo/),
+    ).toBeVisible()
   },
 }

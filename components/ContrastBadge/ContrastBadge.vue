@@ -21,29 +21,34 @@ import BadgeCheckIcon from '@/components/Icons/BadgeCheckIcon.vue'
 import CheckCircleIcon from '@/components/Icons/CheckCircleIcon.vue'
 import ExclamationTriangleIcon from '@/components/Icons/ExclamationTriangleIcon.vue'
 import OctagonTimesIcon from '@/components/Icons/OctagonTimesIcon.vue'
-import { ContrastLevel } from '@/src/Appearance/ThemeContrast'
+import { AA_MIN_RATIO, ContrastLevel } from '@/src/Appearance/ThemeContrast'
 
 const contrastLevels: Record<ContrastLevel, { label: string; icon: Component }> = {
   [ContrastLevel.Fail]: {
-    label: 'Contraste insuficiente: cuesta leer el texto.',
+    label: 'Contraste insuficiente: cuesta leer el texto',
     icon: OctagonTimesIcon,
   },
 
   [ContrastLevel.LargeText]: {
-    label: 'Contraste bajo: solo se lee bien el texto grande.',
+    label: 'Contraste bajo: solo se lee bien el texto grande',
     icon: ExclamationTriangleIcon,
   },
 
   [ContrastLevel.AA]: {
-    label: 'Buen contraste: el texto se lee bien (nivel AA de las pautas de accesibilidad web WCAG).',
+    label: 'Buen contraste: el texto se lee bien (nivel AA de las pautas de accesibilidad web WCAG)',
     icon: CheckCircleIcon,
   },
 
   [ContrastLevel.AAA]: {
-    label: 'Contraste muy alto: el texto se lee con facilidad (nivel AAA de las pautas de accesibilidad web WCAG).',
+    label: 'Contraste muy alto: el texto se lee con facilidad (nivel AAA de las pautas de accesibilidad web WCAG)',
     icon: BadgeCheckIcon,
   },
 }
+
+const levelsBelowAA = [
+  ContrastLevel.Fail,
+  ContrastLevel.LargeText,
+]
 
 export default defineComponent({
   props: {
@@ -64,10 +69,21 @@ export default defineComponent({
     },
 
     title(): string {
-      return [
-        this.contrastLevel.label,
-        ...this.details,
-      ].join('\n')
+      const lines =
+        0 === this.details.length
+          ? [`${this.contrastLevel.label}.`]
+          : [
+              `${this.contrastLevel.label} con estos colores:`,
+              ...this.details.map((detail) => `- ${detail}`),
+            ]
+
+      if (levelsBelowAA.includes(this.level)) {
+        lines.push(
+          `El mínimo recomendado es ${AA_MIN_RATIO.toLocaleString('es-ES')}:1 (nivel AA de las pautas de accesibilidad web WCAG).`,
+        )
+      }
+
+      return lines.join('\n')
     },
   },
 })

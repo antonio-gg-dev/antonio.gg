@@ -50,7 +50,7 @@ export const options_with_a_custom_theme: StoryObj<typeof ThemeSelect> = {
       'Buen contraste: el texto se lee bien (nivel AA de las pautas de accesibilidad web WCAG). Chocula',
       'Buen contraste: el texto se lee bien (nivel AA de las pautas de accesibilidad web WCAG). Mambo',
       'Buen contraste: el texto se lee bien (nivel AA de las pautas de accesibilidad web WCAG). P1 Phosphor',
-      'Contraste insuficiente: cuesta leer el texto. Personalizado',
+      'Contraste insuficiente: cuesta leer el texto.\nEl mínimo recomendado es 4,5:1 (nivel AA de las pautas de accesibilidad web WCAG). Personalizado',
       'Buen contraste: el texto se lee bien (nivel AA de las pautas de accesibilidad web WCAG). Solaris',
     ])
   },
