@@ -1,4 +1,5 @@
 import { type Meta, type StoryObj } from '@storybook/vue3-vite'
+import { expect, fireEvent, waitFor } from 'storybook/test'
 import { defineComponent, nextTick } from 'vue'
 import CustomScrollbar, {
   CustomScrollbarOrientation,
@@ -191,5 +192,29 @@ export const content_vertical_md: Story = {
   ...content_vertical,
   globals: {
     viewport: { value: Viewport.md.name },
+  },
+}
+
+export const follows_the_pointer_in_zoomed_content: Story = {
+  ...content_horizontal,
+
+  parameters: {
+    snapshot: { enable: false },
+  },
+
+  decorators: [() => ({ template: '<div style="zoom: 0.5"><story /></div>' })],
+
+  async play({ canvas }) {
+    const scrollbar = canvas.getByRole('scrollbar')
+    await waitFor(() => expect(scrollbar).toHaveAttribute('tabindex', '0'))
+    const { left, top, width } = scrollbar.getBoundingClientRect()
+    const maximum = Number(scrollbar.getAttribute('aria-valuemax'))
+    const pointer = { button: 0, clientY: top, pointerId: 1 }
+
+    await fireEvent.pointerDown(scrollbar, { ...pointer, clientX: left + width / 2 })
+    await waitFor(() => expect(Number(scrollbar.getAttribute('aria-valuenow'))).toBeCloseTo(maximum / 2, -1))
+
+    await fireEvent.pointerMove(scrollbar, { ...pointer, clientX: left + width * 0.75 })
+    await waitFor(() => expect(Number(scrollbar.getAttribute('aria-valuenow'))).toBeCloseTo(maximum, -1))
   },
 }

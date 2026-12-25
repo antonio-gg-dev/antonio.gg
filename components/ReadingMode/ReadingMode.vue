@@ -39,6 +39,18 @@
       :target-element="scrollTarget"
       target-id=""
     />
+    <Teleport
+      v-for="(target, index) in contentScrollTargets"
+      :key="index"
+      :to="target.parentElement"
+    >
+      <CustomScrollbar
+        :variant="contentScrollbarVariant"
+        :orientation="contentScrollbarOrientation"
+        :target-element="target"
+        target-id=""
+      />
+    </Teleport>
   </dialog>
 </template>
 
@@ -78,6 +90,9 @@ export default defineComponent({
 
   data() {
     return {
+      contentScrollbarOrientation: CustomScrollbarOrientation.Horizontal,
+      contentScrollbarVariant: CustomScrollbarVariant.Content,
+      contentScrollTargets: [] as HTMLElement[],
       isBackdropClick: false,
       scrollTarget: null as HTMLElement | null,
       scrollbarOrientation: CustomScrollbarOrientation.Vertical,
@@ -89,9 +104,13 @@ export default defineComponent({
     const copy = this.source.cloneNode(true) as HTMLElement
 
     archiveEntry(copy, { id: readingModeEntryId, path: this.path })
+    copy.querySelectorAll('.scrollbar__scrollbar').forEach((scrollbar) => {
+      scrollbar.remove()
+    })
     this.getContent().append(copy)
     this.getDialog().showModal()
     this.scrollTarget = this.$refs.surface as HTMLElement
+    this.contentScrollTargets = Array.from(copy.querySelectorAll<HTMLElement>('.scrollable-content__target'))
   },
 
   methods: {
@@ -188,19 +207,6 @@ export default defineComponent({
     samp,
     pre {
       @apply font-reading-code;
-    }
-
-    .scrollbar__scrollbar {
-      @apply hidden;
-    }
-
-    .scrollable-content__target {
-      scrollbar-color: theme('colors.neutral.emphasis') transparent;
-      scrollbar-width: thin;
-
-      &::-webkit-scrollbar {
-        display: block;
-      }
     }
   }
 

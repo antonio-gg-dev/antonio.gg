@@ -224,6 +224,10 @@ export default defineComponent({
       }
     },
 
+    getZoom(track: HTMLElement): number {
+      return track.getBoundingClientRect().width / track.offsetWidth
+    },
+
     handleKeydown(event: KeyboardEvent): void {
       if (!this.interactive || !this.scrollable || null === this.target) {
         return
@@ -292,7 +296,10 @@ export default defineComponent({
     },
 
     handlePointerMove(event: PointerEvent): void {
+      const track = this.$refs.track
+
       if (
+        !(track instanceof HTMLElement) ||
         !this.dragging ||
         this.pointerId !== event.pointerId ||
         null === this.target ||
@@ -308,7 +315,7 @@ export default defineComponent({
           return
         }
 
-        const pointerDistance = event.clientX - this.dragStartY
+        const pointerDistance = (event.clientX - this.dragStartY) / this.getZoom(track)
         this.target.scrollLeft = this.dragStartScrollTop + (pointerDistance / availableTrack) * this.maximumScroll
         return
       }
@@ -319,7 +326,7 @@ export default defineComponent({
         return
       }
 
-      const pointerDistance = event.clientY - this.dragStartY
+      const pointerDistance = (event.clientY - this.dragStartY) / this.getZoom(track)
       this.target.scrollTop = this.dragStartScrollTop + (pointerDistance / availableTrack) * this.maximumScrollTop
     },
 
@@ -338,7 +345,7 @@ export default defineComponent({
       this.focusTrack()
 
       if (this.orientation === CustomScrollbarOrientation.Horizontal) {
-        const pointerPosition = event.clientX - track.getBoundingClientRect().left
+        const pointerPosition = (event.clientX - track.getBoundingClientRect().left) / this.getZoom(track)
         const availableTrack = this.trackWidth - this.thumbWidth
 
         if (0 === availableTrack) {
@@ -351,7 +358,8 @@ export default defineComponent({
         return
       }
 
-      const desiredThumbOffset = event.clientY - track.getBoundingClientRect().top - this.thumbHeight / 2
+      const pointerPosition = (event.clientY - track.getBoundingClientRect().top) / this.getZoom(track)
+      const desiredThumbOffset = pointerPosition - this.thumbHeight / 2
       const availableTrack = this.trackHeight - this.thumbHeight
 
       if (0 === availableTrack) {

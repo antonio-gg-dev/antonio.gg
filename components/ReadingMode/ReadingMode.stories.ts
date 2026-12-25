@@ -1,4 +1,5 @@
 import ReadingMode from '@/components/ReadingMode/ReadingMode.vue'
+import '@/components/Scrollbar/ScrollableContent.vue'
 import { Viewport } from '@/config/Viewport'
 import { ThemeId } from '@/src/Appearance/Theme'
 import { type Meta, type StoryObj } from '@storybook/vue3-vite'
@@ -25,6 +26,30 @@ source.innerHTML = `
     <thead><tr><th>Columna</th><th>Valor</th></tr></thead>
     <tbody><tr><td>Uno</td><td>1</td></tr><tr><td>Dos</td><td>2</td></tr></tbody>
   </table>
+`
+
+const overflowingSource = document.createElement('div')
+overflowingSource.innerHTML = `
+  <h1>Contenido que desborda</h1>
+  <div class="scrollable-content">
+    <div class="scrollable-content__container">
+      <div class="scrollable-content__target">
+        <div class="language-ts"><pre class="vp-code"><code>const message = '${'hello '.repeat(40)}'</code></pre></div>
+      </div>
+      <div class="scrollbar__scrollbar scrollbar__scrollbar--content scrollbar__scrollbar--horizontal" role="scrollbar"></div>
+    </div>
+  </div>
+  <p>Un párrafo entre los dos bloques.</p>
+  <div class="scrollable-content">
+    <div class="scrollable-content__container">
+      <div class="scrollable-content__target">
+        <table>
+          <thead><tr><th>Columna</th><th>Valor</th></tr></thead>
+          <tbody><tr><td>Uno</td><td>${'valor '.repeat(40)}</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 `
 
 const meta = {
@@ -77,6 +102,33 @@ export const medium: Story = {
 export const extra_large: Story = {
   globals: {
     viewport: { value: Viewport.xl.name },
+  },
+}
+
+export const overflowing_content: Story = {
+  args: {
+    source: overflowingSource,
+  },
+}
+
+export const scrolls_the_overflowing_content_with_its_scrollbar: Story = {
+  args: {
+    source: overflowingSource,
+  },
+
+  parameters: withoutCapture,
+
+  async play({ canvas }) {
+    const scrollbars = await canvas.findAllByRole('scrollbar', { name: 'Horizontal content scroll' })
+    await expect(scrollbars).toHaveLength(2)
+
+    const code = canvas.getByText(/const message/)
+    const initialLeft = code.getBoundingClientRect().left
+    await waitFor(() => expect(scrollbars[0]).toHaveAttribute('tabindex', '0'))
+    scrollbars[0]?.focus()
+    await userEvent.keyboard('{End}')
+
+    await waitFor(() => expect(code.getBoundingClientRect().left).toBeLessThan(initialLeft))
   },
 }
 
