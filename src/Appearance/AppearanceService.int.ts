@@ -125,6 +125,17 @@ test('the custom colors leave the document when a preset theme is chosen, but ar
   expect(appearanceService.appearance.customTheme?.primary).toBe('#123456')
 })
 
+test('the document exposes whether the active theme is light or dark, custom themes included', () => {
+  appearanceService.start()
+  expect(document.documentElement.dataset.colorScheme).toBe('dark')
+
+  appearanceService.activateTheme(Theme.solaris())
+  expect(document.documentElement.dataset.colorScheme).toBe('light')
+
+  appearanceService.activateThemeColor(ThemeColor.Primary, '#123456')
+  expect(document.documentElement.dataset.colorScheme).toBe('light')
+})
+
 test('disabling the aberration also stops its flicker in the document', () => {
   appearanceService.start()
 

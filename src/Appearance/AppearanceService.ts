@@ -96,6 +96,7 @@ class AppearanceService {
   private apply(appearance: Appearance): void {
     this.appearanceState.value = appearance
     document.documentElement.dataset.theme = appearance.theme.id
+    document.documentElement.dataset.colorScheme = appearance.theme.colorScheme
     this.applyThemeProperties(appearance.theme)
     document.documentElement.dataset.effectAberration = appearance.aberration.toString()
     document.documentElement.dataset.effectFlicker = (appearance.aberration && appearance.flicker).toString()

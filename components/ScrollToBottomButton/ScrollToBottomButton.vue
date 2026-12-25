@@ -125,6 +125,10 @@ export default defineComponent({
 
   &__icon {
     @apply pointer-events-none h-4 w-4 text-foreground;
+
+    [data-color-scheme='light'] & {
+      @apply text-background;
+    }
   }
 }
 </style>

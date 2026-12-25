@@ -42,6 +42,7 @@ export default {
       const theme = isPresetThemeId(themeId) ? availableThemes[themeId] : availableThemes[ThemeId.Mambo]
 
       document.documentElement.dataset.theme = theme.id
+      document.documentElement.dataset.colorScheme = theme.colorScheme
       Object.entries(theme.toCssProperties()).forEach(
         ([
           property,

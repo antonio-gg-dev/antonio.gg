@@ -57,8 +57,7 @@ export default defineComponent({
       @apply bg-neutral text-foreground;
       @include crt.shadow(theme('colors.neutral.DEFAULT'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-foreground text-background;
       }
     }
@@ -67,8 +66,7 @@ export default defineComponent({
       @apply bg-danger text-foreground;
       @include crt.shadow(theme('colors.danger.DEFAULT'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-danger text-background;
       }
     }
@@ -77,8 +75,7 @@ export default defineComponent({
       @apply bg-success text-foreground;
       @include crt.shadow(theme('colors.success.DEFAULT'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-success text-background;
       }
     }
@@ -87,8 +84,7 @@ export default defineComponent({
       @apply bg-warning text-foreground;
       @include crt.shadow(theme('colors.warning.DEFAULT'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-warning text-background;
       }
     }
@@ -97,8 +93,7 @@ export default defineComponent({
       @apply bg-primary text-foreground;
       @include crt.shadow(theme('colors.primary.DEFAULT'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-primary text-background;
       }
     }
@@ -107,8 +102,7 @@ export default defineComponent({
       @apply bg-accent text-foreground;
       @include crt.shadow(theme('colors.accent.DEFAULT'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-accent text-background;
       }
     }
@@ -117,8 +111,7 @@ export default defineComponent({
       @apply bg-info text-foreground;
       @include crt.shadow(theme('colors.info.DEFAULT'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-info text-background;
       }
     }
@@ -127,8 +120,7 @@ export default defineComponent({
       @apply bg-neutral-emphasis text-background;
       @include crt.shadow(theme('colors.neutral.emphasis'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-neutral text-bezel;
       }
     }
@@ -137,8 +129,7 @@ export default defineComponent({
       @apply bg-danger-emphasis text-background;
       @include crt.shadow(theme('colors.danger.emphasis'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-danger-emphasis text-bezel;
       }
     }
@@ -147,8 +138,7 @@ export default defineComponent({
       @apply bg-success-emphasis text-background;
       @include crt.shadow(theme('colors.success.emphasis'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-success-emphasis text-bezel;
       }
     }
@@ -157,8 +147,7 @@ export default defineComponent({
       @apply bg-warning-emphasis text-background;
       @include crt.shadow(theme('colors.warning.emphasis'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-warning-emphasis text-bezel;
       }
     }
@@ -167,8 +156,7 @@ export default defineComponent({
       @apply bg-primary-emphasis text-background;
       @include crt.shadow(theme('colors.primary.emphasis'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-primary-emphasis text-bezel;
       }
     }
@@ -177,8 +165,7 @@ export default defineComponent({
       @apply bg-accent-emphasis text-background;
       @include crt.shadow(theme('colors.accent.emphasis'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-accent-emphasis text-bezel;
       }
     }
@@ -187,8 +174,7 @@ export default defineComponent({
       @apply bg-info-emphasis text-background;
       @include crt.shadow(theme('colors.info.emphasis'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-info-emphasis text-bezel;
       }
     }
@@ -197,8 +183,7 @@ export default defineComponent({
       @apply bg-foreground text-neutral;
       @include crt.shadow(theme('colors.foreground'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-background text-neutral-emphasis;
       }
     }
@@ -207,8 +192,7 @@ export default defineComponent({
       @apply bg-foreground text-danger;
       @include crt.shadow(theme('colors.foreground'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-background text-danger-emphasis;
       }
     }
@@ -217,8 +201,7 @@ export default defineComponent({
       @apply bg-foreground text-success;
       @include crt.shadow(theme('colors.foreground'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-background text-success-emphasis;
       }
     }
@@ -227,8 +210,7 @@ export default defineComponent({
       @apply bg-foreground text-warning;
       @include crt.shadow(theme('colors.foreground'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-background text-warning-emphasis;
       }
     }
@@ -237,8 +219,7 @@ export default defineComponent({
       @apply bg-foreground text-primary;
       @include crt.shadow(theme('colors.foreground'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-background text-primary-emphasis;
       }
     }
@@ -247,8 +228,7 @@ export default defineComponent({
       @apply bg-foreground text-accent;
       @include crt.shadow(theme('colors.foreground'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-background text-accent-emphasis;
       }
     }
@@ -257,8 +237,7 @@ export default defineComponent({
       @apply bg-foreground text-info;
       @include crt.shadow(theme('colors.foreground'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-background text-info-emphasis;
       }
     }
@@ -267,8 +246,7 @@ export default defineComponent({
       @apply bg-background text-neutral-emphasis;
       @include crt.shadow(theme('colors.background'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-bezel text-neutral;
       }
     }
@@ -277,8 +255,7 @@ export default defineComponent({
       @apply bg-background text-danger-emphasis;
       @include crt.shadow(theme('colors.background'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-bezel text-danger-emphasis;
       }
     }
@@ -287,8 +264,7 @@ export default defineComponent({
       @apply bg-background text-success-emphasis;
       @include crt.shadow(theme('colors.background'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-bezel text-success-emphasis;
       }
     }
@@ -297,8 +273,7 @@ export default defineComponent({
       @apply bg-background text-warning-emphasis;
       @include crt.shadow(theme('colors.background'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-bezel text-warning-emphasis;
       }
     }
@@ -307,8 +282,7 @@ export default defineComponent({
       @apply bg-background text-primary-emphasis;
       @include crt.shadow(theme('colors.background'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-bezel text-primary-emphasis;
       }
     }
@@ -317,8 +291,7 @@ export default defineComponent({
       @apply bg-background text-accent-emphasis;
       @include crt.shadow(theme('colors.background'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-bezel text-accent-emphasis;
       }
     }
@@ -327,8 +300,7 @@ export default defineComponent({
       @apply bg-background text-info-emphasis;
       @include crt.shadow(theme('colors.background'));
 
-      [data-theme='arrakis'] &,
-      [data-theme='solaris'] & {
+      [data-color-scheme='light'] & {
         @apply bg-bezel text-info-emphasis;
       }
     }
