@@ -4,12 +4,13 @@ test('the chosen theme is applied and kept after reloading', async ({ page }) =>
   await page.goto('/theme')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'mambo')
 
-  await page.getByRole('combobox').selectOption('Solaris')
+  await page.getByRole('combobox', { name: 'Tema' }).click()
+  await page.getByRole('option', { name: 'Solaris' }).click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'solaris')
   await page.reload()
 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'solaris')
-  await expect(page.getByRole('combobox')).toHaveValue('solaris')
+  await expect(page.getByRole('combobox')).toHaveText('Solaris')
 })
 
 test('changing a color creates a custom theme that is kept after reloading', async ({ page }) => {
@@ -20,7 +21,7 @@ test('changing a color creates a custom theme that is kept after reloading', asy
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'custom')
   await page.reload()
 
-  await expect(page.getByRole('combobox')).toHaveValue('custom')
+  await expect(page.getByRole('combobox')).toHaveText('Personalizado')
   await expect(page.getByLabel('Fondo')).toHaveValue('#123456')
   await expect(page.locator('html')).toHaveCSS('--color-background', '#123456')
 })

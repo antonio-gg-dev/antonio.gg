@@ -1,28 +1,36 @@
 <template>
-  <label class="theme-select__field">
-    <span class="theme-select__label">Tema</span>
-    <select
+  <div class="theme-select__field">
+    <SelectField
+      id="theme"
       v-model="activeThemeId"
-      class="theme-select__select"
+      label="Tema"
+      :options="options"
     >
-      <option
-        v-for="theme in themes"
-        :key="theme.id"
-        :value="theme.id"
-      >
-        {{ theme.name }}
-      </option>
-    </select>
-  </label>
+      <template #icon="{ value }">
+        <ContrastBadge
+          :level="contrastLevels[value]"
+          :details="[]"
+        />
+      </template>
+    </SelectField>
+  </div>
 </template>
 
 <script lang="ts">
 import { defineComponent } from 'vue'
+import ContrastBadge from '@/components/ContrastBadge/ContrastBadge.vue'
+import SelectField, { type SelectFieldOption } from '@/components/SelectField/SelectField.vue'
 import { type Appearance } from '@/src/Appearance/Appearance'
 import { Theme, ThemeId } from '@/src/Appearance/Theme'
 import { appearanceService } from '@/src/Appearance/AppearanceService'
+import { type ContrastLevel, themeContrastLevel } from '@/src/Appearance/ThemeContrast'
 
 export default defineComponent({
+  components: {
+    ContrastBadge,
+    SelectField,
+  },
+
   computed: {
     appearance(): Appearance {
       return appearanceService.appearance
@@ -46,13 +54,29 @@ export default defineComponent({
       ]
     },
 
+    options(): SelectFieldOption[] {
+      return this.themes.map((theme) => ({
+        value: theme.id,
+        label: theme.name,
+      }))
+    },
+
+    contrastLevels(): Record<string, ContrastLevel> {
+      return Object.fromEntries(
+        this.themes.map((theme) => [
+          theme.id,
+          themeContrastLevel(theme),
+        ]),
+      )
+    },
+
     activeThemeId: {
-      get(): ThemeId {
+      get(): string {
         return this.appearance.theme.id
       },
 
-      set(themeId: ThemeId): void {
-        const theme = this.themes.find((availableTheme) => availableTheme.id === themeId)
+      set(themeId: string): void {
+        const theme = this.themes.find((availableTheme) => availableTheme.id.toString() === themeId)
 
         if (theme !== undefined) {
           appearanceService.activateTheme(theme)
@@ -64,22 +88,9 @@ export default defineComponent({
 </script>
 
 <style lang="scss">
-@use '@/styles/mixins/crt';
-
 .theme-select {
   &__field {
-    @apply my-8 flex max-w-md flex-col gap-2;
-  }
-
-  &__select {
-    @include crt.shadow(theme('colors.neutral.emphasis'));
-    @apply cursor-pointer border-0.5 border-neutral-emphasis bg-neutral px-4 py-2 text-foreground;
-
-    &:hover,
-    &:focus {
-      @include crt.shadow(theme('colors.primary.emphasis'));
-      @apply border-primary-emphasis outline-none;
-    }
+    @apply my-8 max-w-md;
   }
 }
 </style>

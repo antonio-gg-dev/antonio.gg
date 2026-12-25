@@ -62,6 +62,14 @@ export function themeColorContrast(theme: Theme, color: ThemeColor): ColorContra
   }
 }
 
+export function themeContrastLevel(theme: Theme): ContrastLevel {
+  const ratios = surfaceColors.flatMap((surfaceColor) =>
+    contentColors.map((contentColor) => colord(theme[surfaceColor]).contrast(theme[contentColor])),
+  )
+
+  return contrastLevel(Math.min(...ratios))
+}
+
 function pairedColors(color: ThemeColor): ThemeColor[] {
   if (surfaceColors.includes(color)) {
     return contentColors

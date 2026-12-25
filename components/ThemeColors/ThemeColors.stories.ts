@@ -102,10 +102,18 @@ export const every_contrast_level: StoryObj<typeof ThemeColors> = {
   },
 
   async play({ canvas }) {
-    await expect(canvas.getByTitle('No pasa Fondo: 2,14:1 Neutro: 1,78:1')).toBeVisible()
-    await expect(canvas.getByTitle('Solo texto grande Neutro: 4,20:1')).toBeVisible()
-    await expect(canvas.getAllByTitle('AA')).not.toHaveLength(0)
-    await expect(canvas.getAllByTitle('AAA')).not.toHaveLength(0)
+    await expect(
+      canvas.getByTitle('Contraste insuficiente: cuesta leer el texto. Fondo: 2,14:1 Neutro: 1,78:1'),
+    ).toBeVisible()
+    await expect(canvas.getByTitle('Contraste bajo: solo se lee bien el texto grande. Neutro: 4,20:1')).toBeVisible()
+    await expect(
+      canvas.getAllByTitle('Buen contraste: el texto se lee bien (nivel AA de las pautas de accesibilidad web WCAG).'),
+    ).not.toHaveLength(0)
+    await expect(
+      canvas.getAllByTitle(
+        'Contraste muy alto: el texto se lee con facilidad (nivel AAA de las pautas de accesibilidad web WCAG).',
+      ),
+    ).not.toHaveLength(0)
   },
 }
 
@@ -113,11 +121,21 @@ export const contrast_after_changing_the_theme: StoryObj<typeof ThemeColors> = {
   parameters: withoutCapture,
 
   async play({ canvas }) {
-    await expect(canvas.getAllByTitle('AAA')).toHaveLength(5)
+    await expect(
+      canvas.getAllByTitle(
+        'Contraste muy alto: el texto se lee con facilidad (nivel AAA de las pautas de accesibilidad web WCAG).',
+      ),
+    ).toHaveLength(5)
 
     appearanceService.activateTheme(Theme.chocula())
 
-    await waitFor(() => expect(canvas.getAllByTitle('AAA')).toHaveLength(9))
+    await waitFor(() =>
+      expect(
+        canvas.getAllByTitle(
+          'Contraste muy alto: el texto se lee con facilidad (nivel AAA de las pautas de accesibilidad web WCAG).',
+        ),
+      ).toHaveLength(9),
+    )
   },
 }
 
@@ -125,10 +143,10 @@ export const contrast_after_editing_a_color: StoryObj<typeof ThemeColors> = {
   parameters: withoutCapture,
 
   async play({ canvas }) {
-    await expect(canvas.queryByTitle(/^No pasa/)).not.toBeInTheDocument()
+    await expect(canvas.queryByTitle(/^Contraste insuficiente: cuesta leer el texto\./)).not.toBeInTheDocument()
 
     await fireEvent.input(canvas.getByLabelText('Primario'), { target: { value: '#000000' } })
 
-    await expect(await canvas.findByTitle(/^No pasa Fondo/)).toBeVisible()
+    await expect(await canvas.findByTitle(/^Contraste insuficiente: cuesta leer el texto\. Fondo/)).toBeVisible()
   },
 }

@@ -1,5 +1,5 @@
 import { Theme, ThemeColor } from '@/src/Appearance/Theme'
-import { ContrastLevel, themeColorContrast } from '@/src/Appearance/ThemeContrast'
+import { ContrastLevel, themeColorContrast, themeContrastLevel } from '@/src/Appearance/ThemeContrast'
 
 function contrastLevelProvider(): Array<
   [
@@ -160,6 +160,12 @@ test.each(highContrastThemeProvider())('every color of $name reaches AAA', (them
   const levels = colors.map((color) => themeColorContrast(theme, color)?.level)
 
   expect(levels).toEqual(colors.map(() => ContrastLevel.AAA))
+})
+
+test('a theme takes the level of its worst color', () => {
+  expect(themeContrastLevel(Theme.arrakis())).toBe(ContrastLevel.AAA)
+  expect(themeContrastLevel(Theme.mambo())).toBe(ContrastLevel.AA)
+  expect(themeContrastLevel(Theme.custom(Theme.arrakis(), { infoEmphasis: '#FFFFFF' }))).toBe(ContrastLevel.Fail)
 })
 
 test('background and neutral are not compared with each other', () => {
