@@ -88,7 +88,7 @@ export class Theme {
       ThemeId.Arrakis,
       'Arrakis',
       ColorScheme.Light,
-      '#1A0D00',
+      '#422911',
       '#FFFAF0',
       '#2B1600',
       '#FFF0D6',
