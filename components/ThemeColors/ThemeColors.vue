@@ -24,21 +24,11 @@
             <span>{{ color.label }}</span>
           </label>
 
-          <span
+          <ContrastBadge
             v-if="null !== color.contrast"
-            :class="{
-              'theme-colors__contrast': true,
-              [`theme-colors__contrast--${color.contrast.level}`]: true,
-            }"
-            role="img"
-            :title="contrastTitle(color.contrast)"
-          >
-            <component
-              :is="contrastLevels[color.contrast.level].icon"
-              aria-hidden="true"
-              class="theme-colors__contrast-icon"
-            />
-          </span>
+            :level="color.contrast.level"
+            :details="contrastDetails(color.contrast)"
+          />
         </div>
       </div>
     </fieldset>
@@ -46,36 +36,11 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, type Component } from 'vue'
-import BadgeCheckIcon from '@/components/Icons/BadgeCheckIcon.vue'
-import CheckCircleIcon from '@/components/Icons/CheckCircleIcon.vue'
-import ExclamationTriangleIcon from '@/components/Icons/ExclamationTriangleIcon.vue'
-import OctagonTimesIcon from '@/components/Icons/OctagonTimesIcon.vue'
+import { defineComponent } from 'vue'
+import ContrastBadge from '@/components/ContrastBadge/ContrastBadge.vue'
 import { ThemeColor, type Theme } from '@/src/Appearance/Theme'
 import { appearanceService } from '@/src/Appearance/AppearanceService'
-import { type ColorContrast, ContrastLevel, themeColorContrast } from '@/src/Appearance/ThemeContrast'
-
-const contrastLevels: Record<ContrastLevel, { label: string; icon: Component }> = {
-  [ContrastLevel.Fail]: {
-    label: 'No pasa',
-    icon: OctagonTimesIcon,
-  },
-
-  [ContrastLevel.LargeText]: {
-    label: 'Solo texto grande',
-    icon: ExclamationTriangleIcon,
-  },
-
-  [ContrastLevel.AA]: {
-    label: 'AA',
-    icon: CheckCircleIcon,
-  },
-
-  [ContrastLevel.AAA]: {
-    label: 'AAA',
-    icon: BadgeCheckIcon,
-  },
-}
+import { type ColorContrast, themeColorContrast } from '@/src/Appearance/ThemeContrast'
 
 const colorGroups: Array<{
   name: string
@@ -152,11 +117,11 @@ const colorLabels: Record<string, string> = Object.fromEntries(
 )
 
 export default defineComponent({
-  computed: {
-    contrastLevels() {
-      return contrastLevels
-    },
+  components: {
+    ContrastBadge,
+  },
 
+  computed: {
     theme(): Theme {
       return appearanceService.appearance.theme
     },
@@ -174,13 +139,10 @@ export default defineComponent({
   },
 
   methods: {
-    contrastTitle(contrast: ColorContrast): string {
+    contrastDetails(contrast: ColorContrast): string[] {
       const ratioFormat = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2 })
 
-      return [
-        contrastLevels[contrast.level].label,
-        ...contrast.insufficientPairs.map((pair) => `${colorLabels[pair.color]}: ${ratioFormat.format(pair.ratio)}:1`),
-      ].join('\n')
+      return contrast.insufficientPairs.map((pair) => `${colorLabels[pair.color]}: ${ratioFormat.format(pair.ratio)}:1`)
     },
 
     activateColor(color: ThemeColor, event: Event): void {
@@ -224,30 +186,6 @@ export default defineComponent({
 
   &__label {
     @apply flex cursor-pointer items-center gap-4;
-  }
-
-  &__contrast {
-    @apply shrink-0;
-
-    &--fail {
-      @apply text-danger-emphasis;
-    }
-
-    &--large-text {
-      @apply text-warning-emphasis;
-    }
-
-    &--aa {
-      @apply text-info-emphasis;
-    }
-
-    &--aaa {
-      @apply text-success-emphasis;
-    }
-  }
-
-  &__contrast-icon {
-    @apply h-5 w-5;
   }
 
   &__input {
