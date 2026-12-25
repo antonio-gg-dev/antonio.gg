@@ -8,28 +8,25 @@
       <legend class="theme-colors__legend">{{ group.name }}</legend>
 
       <div class="theme-colors__fields">
-        <div
+        <label
           v-for="color in group.colors"
           :key="color.id"
-          class="theme-colors__field"
+          class="theme-colors__label"
         >
-          <label class="theme-colors__label">
-            <input
-              class="theme-colors__input"
-              type="color"
-              :value="color.value"
-              :aria-label="color.ariaLabel"
-              @input="activateColor(color.id, $event)"
-            />
-            <span>{{ color.label }}</span>
-          </label>
-
+          <input
+            class="theme-colors__input"
+            type="color"
+            :value="color.value"
+            :aria-label="color.ariaLabel ?? color.label"
+            @input="activateColor(color.id, $event)"
+          />
           <ContrastBadge
             v-if="null !== color.contrast"
             :level="color.contrast.level"
             :details="contrastDetails(color.contrast)"
           />
-        </div>
+          <span class="theme-colors__name">{{ color.label }}</span>
+        </label>
       </div>
     </fieldset>
   </div>
@@ -180,12 +177,12 @@ export default defineComponent({
     }
   }
 
-  &__field {
-    @apply flex items-center gap-4;
+  &__label {
+    @apply grid cursor-pointer grid-cols-[theme(spacing.5)_theme(spacing.5)_auto] items-center gap-4 justify-self-start;
   }
 
-  &__label {
-    @apply flex cursor-pointer items-center gap-4;
+  &__name {
+    @apply col-start-3;
   }
 
   &__input {
