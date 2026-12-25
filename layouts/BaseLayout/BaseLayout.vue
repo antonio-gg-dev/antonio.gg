@@ -4,7 +4,11 @@
       id="layout-surface"
       class="layout__surface"
     >
-      <RouteHistory />
+      <RouteHistory
+        :reading="null !== readingContent"
+        @navigate="stopReading"
+        @read="startReading"
+      />
     </div>
     <CustomScrollbar
       :variant="pageVariant"
@@ -14,6 +18,13 @@
     />
     <ScrollToBottomButton target-id="layout-surface" />
   </div>
+
+  <ReadingMode
+    v-if="null !== readingContent"
+    :path="readingPath"
+    :source="readingContent"
+    @close="stopReading"
+  />
 
   <svg
     class="layout__filter"
@@ -47,6 +58,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue'
+import ReadingMode from '@/components/ReadingMode/ReadingMode.vue'
 import RouteHistory from '@/components/RouteHistory/RouteHistory.vue'
 import ScrollToBottomButton from '@/components/ScrollToBottomButton/ScrollToBottomButton.vue'
 import CustomScrollbar, {
@@ -57,6 +69,7 @@ import { appearanceService } from '@/src/Appearance/AppearanceService'
 
 export default defineComponent({
   components: {
+    ReadingMode,
     RouteHistory,
     ScrollToBottomButton,
     CustomScrollbar,
@@ -66,6 +79,8 @@ export default defineComponent({
     return {
       pageOrientation: CustomScrollbarOrientation.Vertical,
       pageVariant: CustomScrollbarVariant.Page,
+      readingContent: null as HTMLElement | null,
+      readingPath: '',
     }
   },
 
@@ -75,6 +90,17 @@ export default defineComponent({
 
   beforeUnmount() {
     appearanceService.stop()
+  },
+
+  methods: {
+    startReading(path: string, content: HTMLElement): void {
+      this.readingPath = path
+      this.readingContent = content
+    },
+
+    stopReading(): void {
+      this.readingContent = null
+    },
   },
 })
 </script>

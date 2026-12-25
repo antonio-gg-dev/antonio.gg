@@ -14,7 +14,11 @@ export interface ClearCommandDefinition extends CommandMetadata {
   type: 'clear'
 }
 
-export type CommandDefinition = NavigationCommandDefinition | ClearCommandDefinition
+export interface ReadCommandDefinition extends CommandMetadata {
+  type: 'read'
+}
+
+export type CommandDefinition = NavigationCommandDefinition | ClearCommandDefinition | ReadCommandDefinition
 
 export const clearCommandDefinition: ClearCommandDefinition = {
   type: 'clear',
@@ -22,6 +26,14 @@ export const clearCommandDefinition: ClearCommandDefinition = {
   description: 'Limpia la salida del terminal.',
   isPrimary: true,
   isPublic: true,
+}
+
+export const readCommandDefinition: ReadCommandDefinition = {
+  type: 'read',
+  command: 'read',
+  description: null,
+  isPrimary: true,
+  isPublic: false,
 }
 
 export const commandNotFoundMessage = '404 Command Not Found'

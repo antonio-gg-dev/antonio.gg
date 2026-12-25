@@ -1,7 +1,12 @@
 /* eslint-disable no-restricted-imports */
 
 import { createContentLoader } from 'vitepress'
-import { clearCommandDefinition, normalizeCommand, type CommandDefinition } from '../src/Terminal/Command'
+import {
+  clearCommandDefinition,
+  normalizeCommand,
+  readCommandDefinition,
+  type CommandDefinition,
+} from '../src/Terminal/Command'
 
 declare const data: CommandDefinition[]
 
@@ -9,11 +14,18 @@ export { data }
 
 export default createContentLoader<CommandDefinition[]>('./**/*.md', {
   transform(pages) {
-    const commands: CommandDefinition[] = [clearCommandDefinition]
+    const commands: CommandDefinition[] = [
+      clearCommandDefinition,
+      readCommandDefinition,
+    ]
     const registeredCommands = new Map<string, string>([
       [
         normalizeCommand(clearCommandDefinition.command),
         'the built-in clear command',
+      ],
+      [
+        normalizeCommand(readCommandDefinition.command),
+        'the built-in read command',
       ],
     ])
 

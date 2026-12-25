@@ -28,6 +28,7 @@ export default {
       },
     ],
     path: '/blog',
+    disabled: false,
     onExecute: fn(),
   },
 } satisfies Meta<typeof CommandPrompt>
@@ -74,5 +75,20 @@ export const recalls_previous_commands: StoryObj<typeof CommandPrompt> = {
     await userEvent.keyboard('{ArrowDown}{ArrowDown}')
 
     await expect(input).toHaveValue('draft')
+  },
+}
+
+export const ignores_the_keyboard_when_disabled: StoryObj<typeof CommandPrompt> = {
+  args: {
+    disabled: true,
+  },
+
+  parameters: withoutCapture,
+
+  async play({ args, canvas }) {
+    await userEvent.keyboard('clear{Enter}')
+
+    await expect(canvas.getByLabelText('Terminal command')).toHaveValue('')
+    await expect(args.onExecute).not.toHaveBeenCalled()
   },
 }

@@ -12,6 +12,7 @@
         v-if="'route' === item.type"
         :entry="item.entry"
         :current="item.entry.id === currentEntry.id"
+        @read="$emit('read', item.entry.path, $event)"
       />
       <div
         v-else-if="'command' === item.type"
@@ -51,6 +52,7 @@
       ref="commandPrompt"
       :commands="commands"
       :path="currentEntry.path"
+      :disabled="reading"
       @execute="executeCommand"
       @typing="handleCommandTyping"
     />
@@ -65,6 +67,7 @@ import { archiveEntry, findAnchor, findArchivedAnchor } from '@/src/Terminal/arc
 import { appendCommand, appendError, appendRoute, clearTerminal, createTerminal } from '@/src/Terminal/Terminal'
 import CommandPrompt from '@/components/CommandPrompt/CommandPrompt.vue'
 import { data as commands } from '@/pages/commands.data'
+import { isReadablePage, nothingToReadMessage } from '@/src/Terminal/ReadablePage'
 import { getNavigationOrigin } from '@/src/Terminal/NavigationOrigin'
 import RouteHistoryEntry from '@/components/RouteHistory/RouteHistoryEntry.vue'
 import { routeHistoryRouterSymbol } from '@/src/Terminal/RouteHistoryInjection'
@@ -85,6 +88,18 @@ export default defineComponent({
     },
   },
 
+  props: {
+    reading: {
+      required: true,
+      type: Boolean,
+    },
+  },
+
+  emits: {
+    navigate: () => true,
+    read: (path: string, content: HTMLElement) => '' !== path && content instanceof HTMLElement,
+  },
+
   data() {
     const data = this.routeHistoryData as unknown as VitePressData<unknown>
     const router = this.routeHistoryRouter as unknown as Router
@@ -97,6 +112,7 @@ export default defineComponent({
       promptVisible: false !== data.frontmatter.value.route_history_prompt,
       previousAfterRouteChange: undefined as Router['onAfterRouteChange'],
       documentClickListener: null as ((event: MouseEvent) => void) | null,
+      clearedContent: null as HTMLElement | null,
       routeHistoryListener: null as ((event: Event) => void) | null,
     }
   },
@@ -169,6 +185,8 @@ export default defineComponent({
 
   methods: {
     async appendCurrentRoute(to: string): Promise<void> {
+      this.$emit('navigate')
+
       const previousEntry = this.currentEntry
       const previousElement = findEntryElement(this.getContainer(), previousEntry.id)
 
@@ -201,13 +219,43 @@ export default defineComponent({
         return
       }
 
+      if ('read' === definition.type) {
+        this.readCurrentEntry()
+
+        return
+      }
+
       this.blurCommandPrompt()
       this.vitePressRouter.go(definition.url).catch((error: unknown) => {
         console.error(error)
       })
     },
 
+    readCurrentEntry(): void {
+      const content = this.findCurrentContent()
+
+      if (null === content || !isReadablePage(this.currentEntry)) {
+        this.terminal = markRaw(appendError(this.terminal, nothingToReadMessage))
+        this.returnToCommandPrompt()
+
+        return
+      }
+
+      this.blurCommandPrompt()
+      this.$emit('read', this.currentEntry.path, content)
+      void this.$nextTick(() => {
+        this.scrollToCommandPrompt()
+      })
+    },
+
+    findCurrentContent(): HTMLElement | null {
+      const entryElement = findEntryElement(this.getContainer(), this.currentEntry.id)
+
+      return entryElement?.querySelector<HTMLElement>('.route-history__content') ?? this.clearedContent
+    },
+
     clearHistory(preserveCurrentRoute: boolean): void {
+      this.clearedContent = this.findCurrentContent()
       this.terminal = markRaw(clearTerminal(this.terminal, preserveCurrentRoute))
       this.returnToCommandPrompt()
     },
@@ -496,6 +544,8 @@ function findEntryElement(container: HTMLElement | null, entryId: number): HTMLE
   }
 
   &__entry {
+    @apply relative;
+
     @media print {
       &:not(&--current) {
         @apply hidden;

@@ -53,6 +53,10 @@ export default defineComponent({
       required: true,
       type: String,
     },
+    disabled: {
+      required: true,
+      type: Boolean,
+    },
   },
 
   emits: {
@@ -205,6 +209,7 @@ export default defineComponent({
 
     handleWindowKeydown(event: KeyboardEvent): void {
       if (
+        this.disabled ||
         event.target === this.getKeyboardBridge() ||
         event.isComposing ||
         hasCommandShortcut(event) ||

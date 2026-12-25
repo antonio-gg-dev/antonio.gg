@@ -11,11 +11,15 @@
 
     <RandomHint
       :hints="{
+        read: 20,
         'compact-short': 2.5,
         'compact-long': 2.5,
       }"
     >
       Para leer un artículo, escribe <code>blog open nombre-del-artículo.md</code>.
+      <template #read>
+        Cuando tengas un artículo abierto, escribe <code>read</code> para verlo en modo lectura.
+      </template>
       <template #compact-short>
         Si quieres ver este listado de forma más compacta, escribe <code>blog -c</code>.
       </template>

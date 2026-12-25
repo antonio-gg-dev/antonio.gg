@@ -11,11 +11,15 @@
 
     <RandomHint
       :hints="{
+        read: 20,
         'compact-short': 2.5,
         'compact-long': 2.5,
       }"
     >
       Para abrir un proyecto, escribe <code>projects open nombre-del-proyecto</code>.
+      <template #read>
+        Cuando tengas un proyecto abierto, escribe <code>read</code> para verlo en modo lectura.
+      </template>
       <template #compact-short>
         Si quieres ver este listado de forma más compacta, escribe <code>projects -c</code>.
       </template>
