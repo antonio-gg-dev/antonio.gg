@@ -17,6 +17,7 @@
       target-id="layout-surface"
     />
     <ScrollToBottomButton target-id="layout-surface" />
+    <TitleTooltip />
   </div>
 
   <ReadingMode
@@ -65,6 +66,7 @@ import CustomScrollbar, {
   CustomScrollbarOrientation,
   CustomScrollbarVariant,
 } from '@/components/Scrollbar/CustomScrollbar.vue'
+import TitleTooltip from '@/components/Tooltip/TitleTooltip.vue'
 import { appearanceService } from '@/src/Appearance/AppearanceService'
 
 export default defineComponent({
@@ -73,6 +75,7 @@ export default defineComponent({
     RouteHistory,
     ScrollToBottomButton,
     CustomScrollbar,
+    TitleTooltip,
   },
 
   data() {

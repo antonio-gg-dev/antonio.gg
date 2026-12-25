@@ -105,6 +105,7 @@ export default defineConfig({
     // TODO: enable lineNumbers: true,
 
     theme: createShikiTheme(),
+    codeCopyButtonTitle: 'Copiar código',
 
     config(md) {
       const renderFence = md.renderer.rules.fence
