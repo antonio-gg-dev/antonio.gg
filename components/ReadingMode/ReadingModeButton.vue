@@ -43,8 +43,13 @@ export default defineComponent({
   }
 
   &__button {
-    @include crt.shadow(theme('colors.primary.DEFAULT'));
-    @apply pointer-events-auto sticky top-2 z-reading-mode-button ml-auto flex h-8 w-8 items-center justify-center gap-2 bg-primary;
+    @apply pointer-events-auto sticky top-2 z-reading-mode-button ml-auto flex h-8 w-8 items-center justify-center gap-2 bg-primary shadow-background-pixel-4;
+
+    &::before {
+      @include crt.shadow(theme('colors.primary.DEFAULT'));
+      @apply pointer-events-none absolute inset-0;
+      content: '';
+    }
 
     [data-color-scheme='light'] & {
       @apply text-background;
@@ -64,8 +69,11 @@ export default defineComponent({
 
     &:hover,
     &:focus {
-      @include crt.shadow(theme('colors.primary.emphasis'));
       @apply bg-primary-emphasis;
+
+      &::before {
+        @include crt.shadow(theme('colors.primary.emphasis'));
+      }
     }
   }
 

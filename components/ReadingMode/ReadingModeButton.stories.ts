@@ -50,6 +50,23 @@ export const large: Story = {
   },
 }
 
+export const over_text: Story = {
+  render: (args) => ({
+    components: { ReadingModeButton },
+
+    setup() {
+      return { args }
+    },
+
+    template: `
+      <div class="relative">
+        <p class="break-all">{{ 'Texto que queda detrás del botón. '.repeat(40) }}</p>
+        <ReadingModeButton v-bind="args" />
+      </div>
+    `,
+  }),
+}
+
 export const opens_the_reading_mode: Story = {
   parameters: { snapshot: { enable: false } },
 

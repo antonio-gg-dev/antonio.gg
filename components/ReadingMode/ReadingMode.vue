@@ -205,7 +205,7 @@ export default defineComponent({
   }
 
   &__close {
-    @apply absolute right-4 top-2 z-reading-mode-close flex h-8 w-8 items-center justify-center bg-primary;
+    @apply absolute right-4 top-2 z-reading-mode-close flex h-8 w-8 items-center justify-center bg-primary shadow-background-pixel-4;
 
     @screen md {
       @apply right-6 top-4;

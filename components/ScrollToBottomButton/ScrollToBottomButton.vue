@@ -1,7 +1,7 @@
 <template>
   <button
     v-if="visible"
-    class="scroll-to-bottom-button"
+    class="scroll-to-bottom-button__button"
     type="button"
     aria-label="Scroll to bottom"
     @click="scrollToBottom"
@@ -98,29 +98,39 @@ export default defineComponent({
 @use '@/styles/mixins/crt';
 
 .scroll-to-bottom-button {
-  @include crt.shadow(theme('colors.primary.DEFAULT'));
-  @apply absolute bottom-2 right-2 z-scroll-to-bottom hidden h-8 w-8 items-center justify-center bg-primary;
+  &__button {
+    @apply absolute bottom-2 right-2 z-scroll-to-bottom hidden h-8 w-8 items-center justify-center bg-primary shadow-background-pixel-4;
 
-  @screen md {
-    @apply bottom-4 right-4;
-  }
+    @screen md {
+      @apply bottom-4 right-4;
+    }
 
-  @screen xl {
-    @apply bottom-8 right-8;
-  }
+    @screen xl {
+      @apply bottom-8 right-8;
+    }
 
-  @media (pointer: coarse) {
-    @apply flex;
-  }
+    @media (pointer: coarse) {
+      @apply flex;
+    }
 
-  @media print {
-    @apply hidden;
-  }
+    @media print {
+      @apply hidden;
+    }
 
-  &:hover,
-  &:focus {
-    @include crt.shadow(theme('colors.primary.emphasis'));
-    @apply bg-primary-emphasis;
+    &::before {
+      @include crt.shadow(theme('colors.primary.DEFAULT'));
+      @apply pointer-events-none absolute inset-0;
+      content: '';
+    }
+
+    &:hover,
+    &:focus {
+      @apply bg-primary-emphasis;
+
+      &::before {
+        @include crt.shadow(theme('colors.primary.emphasis'));
+      }
+    }
   }
 
   &__icon {

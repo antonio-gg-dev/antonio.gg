@@ -26,8 +26,13 @@ pre {
   }
 
   .copy {
-    @include crt.shadow(theme('colors.primary.DEFAULT'));
-    @apply absolute right-2 top-2 z-code-copy flex h-8 w-8 items-center justify-center bg-primary opacity-0;
+    @apply absolute right-2 top-2 z-code-copy flex h-8 w-8 items-center justify-center bg-primary opacity-0 shadow-background-pixel-4;
+
+    &::before {
+      @include crt.shadow(theme('colors.primary.DEFAULT'));
+      @apply pointer-events-none absolute inset-0;
+      content: '';
+    }
 
     @media print {
       @apply hidden;
@@ -35,8 +40,11 @@ pre {
 
     &:hover,
     &:focus {
-      @include crt.shadow(theme('colors.primary.emphasis'));
       @apply bg-primary-emphasis;
+
+      &::before {
+        @include crt.shadow(theme('colors.primary.emphasis'));
+      }
     }
   }
 
