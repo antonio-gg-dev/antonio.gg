@@ -34,6 +34,14 @@ export default {
         'Pixel Code',
         'monospace',
       ],
+      reading: [
+        'Atkinson Hyperlegible Next Variable',
+        'sans-serif',
+      ],
+      'reading-code': [
+        'Atkinson Hyperlegible Mono Variable',
+        'monospace',
+      ],
     },
 
     colors: {
@@ -108,6 +116,8 @@ export default {
         'snake-score-feedback',
         'select-listbox',
         'scroll-to-bottom',
+        'reading-mode-button',
+        'reading-mode-close',
         'crt-overlay',
       ],
     ),

@@ -1,14 +1,16 @@
 @mixin text {
   html:not([data-effect-aberration='false']) & {
-    text-shadow:
+    text-shadow: var(
+      --crt-override,
       -0.075rem 0 0 color-mix(in srgb, theme('colors.crt.aberration.left') 60%, transparent),
       0.075rem 0 0 color-mix(in srgb, theme('colors.crt.aberration.right') 60%, transparent),
       0 0 0.1rem currentcolor,
-      0 0 0.3rem color-mix(in srgb, currentcolor 50%, transparent);
+      0 0 0.3rem color-mix(in srgb, currentcolor 50%, transparent)
+    );
   }
 
   html[data-effect-flicker='true'] & {
-    animation: crt-text-glow 4s linear infinite;
+    animation: var(--crt-override, crt-text-glow 4s linear infinite);
   }
 
   @media print {
@@ -19,13 +21,16 @@
 
 @mixin icon {
   html:not([data-effect-aberration='false']) & {
-    filter: drop-shadow(-0.075rem 0 0 color-mix(in srgb, theme('colors.crt.aberration.left') 60%, transparent))
-      drop-shadow(0.075rem 0 0 color-mix(in srgb, theme('colors.crt.aberration.right') 60%, transparent))
-      drop-shadow(0 0 0.1rem currentcolor) drop-shadow(0 0 0.3rem color-mix(in srgb, currentcolor 50%, transparent));
+    filter: var(
+      --crt-override,
+      drop-shadow(-0.075rem 0 0 color-mix(in srgb, theme('colors.crt.aberration.left') 60%, transparent))
+        drop-shadow(0.075rem 0 0 color-mix(in srgb, theme('colors.crt.aberration.right') 60%, transparent))
+        drop-shadow(0 0 0.1rem currentcolor) drop-shadow(0 0 0.3rem color-mix(in srgb, currentcolor 50%, transparent))
+    );
   }
 
   html[data-effect-flicker='true'] & {
-    animation: crt-icon-glow 4s linear infinite;
+    animation: var(--crt-override, crt-icon-glow 4s linear infinite);
   }
 
   @media print {
@@ -38,15 +43,17 @@
   html:not([data-effect-aberration='false']) & {
     --crt-shadow-color: #{$color};
 
-    box-shadow:
+    box-shadow: var(
+      --crt-override,
       -0.075rem 0 0 color-mix(in srgb, rgb(from var(--crt-shadow-color) r 0 0) 60%, transparent),
       0.075rem 0 0 color-mix(in srgb, rgb(from var(--crt-shadow-color) 0 g b) 60%, transparent),
       0 0 0.1rem var(--crt-shadow-color),
-      0 0 0.3rem color-mix(in srgb, var(--crt-shadow-color) 50%, transparent);
+      0 0 0.3rem color-mix(in srgb, var(--crt-shadow-color) 50%, transparent)
+    );
   }
 
   html[data-effect-flicker='true'] & {
-    animation: crt-shadow-glow 4s linear infinite;
+    animation: var(--crt-override, crt-shadow-glow 4s linear infinite);
   }
 
   @media print {
@@ -59,13 +66,15 @@
   html:not([data-effect-aberration='false']) & {
     --crt-shadow-color: #{$color};
 
-    box-shadow:
+    box-shadow: var(
+      --crt-override,
       0 0 0.1rem var(--crt-shadow-color),
-      0 0 0.3rem color-mix(in srgb, var(--crt-shadow-color) 50%, transparent);
+      0 0 0.3rem color-mix(in srgb, var(--crt-shadow-color) 50%, transparent)
+    );
   }
 
   html[data-effect-flicker='true'] & {
-    animation: crt-shadow-glow-no-aberration 4s linear infinite;
+    animation: var(--crt-override, crt-shadow-glow-no-aberration 4s linear infinite);
   }
 
   @media print {
