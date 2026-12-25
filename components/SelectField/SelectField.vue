@@ -327,8 +327,14 @@ export default defineComponent({
   }
 
   &__listbox {
-    @include crt.shadow(theme('colors.primary.emphasis'));
-    @apply absolute inset-x-0 top-full z-select-listbox mt-2 border-0.5 border-primary-emphasis bg-neutral;
+    @apply absolute inset-x-0 top-full z-select-listbox mt-2 border-pixel border-primary-emphasis bg-neutral shadow-background-pixel-4;
+
+    &::before {
+      @include crt.shadow(theme('colors.primary.emphasis'));
+      @apply pointer-events-none absolute;
+      inset: calc(-1 * theme('spacing.pixel'));
+      content: '';
+    }
   }
 
   &__option {

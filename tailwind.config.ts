@@ -93,6 +93,7 @@ export default {
       2: readThemeValue(utils.theme('spacing.2')),
       3: readThemeValue(utils.theme('spacing.3')),
       4: readThemeValue(utils.theme('spacing.4')),
+      pixel: readThemeValue(utils.theme('spacing.pixel')),
     }),
 
     container: {
@@ -118,9 +119,20 @@ export default {
         'scroll-to-bottom',
         'reading-mode-button',
         'reading-mode-close',
+        'tooltip',
         'crt-overlay',
       ],
     ),
+
+    extend: {
+      spacing: {
+        pixel: 'round(down, 0.125rem, 1px)',
+      },
+
+      boxShadow: (utils) => ({
+        'background-pixel-4': `0 0 0 calc(4 * ${readThemeValue(utils.theme('spacing.pixel'))}) var(--color-background)`,
+      }),
+    },
   },
 
   plugins: [
