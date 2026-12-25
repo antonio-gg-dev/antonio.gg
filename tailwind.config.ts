@@ -106,6 +106,7 @@ export default {
         'code-lang',
         'code-copy',
         'snake-score-feedback',
+        'select-listbox',
         'scroll-to-bottom',
         'crt-overlay',
       ],
