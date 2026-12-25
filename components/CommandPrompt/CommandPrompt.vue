@@ -375,7 +375,8 @@ function isHistoryKey(key: string): key is HistoryKey {
 function isEditableTarget(target: EventTarget | null): boolean {
   return (
     target instanceof Element &&
-    null !== target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')
+    null !==
+      target.closest('input, textarea, select, [role="combobox"], [contenteditable]:not([contenteditable="false"])')
   )
 }
 

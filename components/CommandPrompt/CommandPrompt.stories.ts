@@ -92,3 +92,27 @@ export const ignores_the_keyboard_when_disabled: StoryObj<typeof CommandPrompt> 
     await expect(args.onExecute).not.toHaveBeenCalled()
   },
 }
+
+export const ignores_the_keyboard_inside_a_combobox: StoryObj<typeof CommandPrompt> = {
+  parameters: withoutCapture,
+
+  decorators: [
+    () => ({
+      template: `
+        <button type="button" role="combobox" aria-label="Fruta" aria-expanded="false">Pera</button>
+        <story />
+      `,
+    }),
+  ],
+
+  async play({ args, canvas }) {
+    const input = canvas.getByLabelText('Terminal command')
+
+    await userEvent.keyboard('cl')
+    canvas.getByRole('combobox', { name: 'Fruta' }).focus()
+    await userEvent.keyboard('s{Enter}{Escape}')
+
+    await expect(input).toHaveValue('cl')
+    await expect(args.onExecute).not.toHaveBeenCalled()
+  },
+}
